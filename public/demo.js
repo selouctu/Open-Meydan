@@ -8,7 +8,7 @@
     'Nour', 'Hugo', 'Esra', 'Kai', 'Lea', 'Samir', 'Mia', 'Tomás', 'Zeynep', 'Ben', 'Amina', 'Erik'];
   var WORDS = ['inspiring', 'short', 'funny', 'honest', 'clear', 'personal', 'bold', 'interactive', 'stories', 'surprising', 'warm', 'useful', 'energy', 'short', 'stories', 'honest', 'funny'];
   var QUESTIONS = ['Can I use this for a school class?', 'How do I put my own slides in?', 'Does it work without internet in the room?', 'Can I change the colours to match our brand?', 'What happens if 1,000 people join?'];
-  var room, talk, bots = [], target = 28, sizes = [28, 80, 8], auto = null;
+  var room, talk, pending = [], bots = [], target = 28, sizes = [28, 80, 8], auto = null;
 
   function rnd(n) { return Math.floor(Math.random() * n); }
   function addBot(i) {
@@ -97,13 +97,14 @@
     var q = new URLSearchParams(location.search);
     if (q.get('embed') === '1') {
       document.body.classList.add('embed');
-      var sf = document.getElementById('stage'); sf.setAttribute('data-src', 'stage.html?local&embed');
+      var sf = document.getElementById('stage'); sf.setAttribute('data-src', sf.getAttribute('data-src') + '&embed');
       document.getElementById('phone').removeAttribute('data-src');
     }
     if (q.get('theme')) t.theme = q.get('theme');
     room = MeydanCore.createRoom(t, { filter: MeydanFilter });
     window.MeydanLocal = { room: room, assets: 'demo/assets/' };
     room.onChange(ui); ui();
+    pending.forEach(function (m) { if (m.meydan === 'theme') room.cmd('theme', m.t); }); pending = [];
     document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
     if (q.get('crowd')) target = Math.max(0, Math.min(300, Number(q.get('crowd')) || 0));
     setTimeout(resize, 900);
@@ -124,7 +125,8 @@
   };
   // A page that embeds the demo can steer it: { meydan: 'theme', t: 'day' } or { meydan: 'next' }
   addEventListener('message', function (e) {
-    var m = e.data; if (!m || !room || e.origin !== location.origin) return;
+    var m = e.data; if (!m || e.origin !== location.origin) return;
+    if (!room) { pending.push(m); return; }
     if (m.meydan === 'theme') room.cmd('theme', m.t);
     if (m.meydan === 'next') room.cmd('next');
     if (m.meydan === 'goto') room.cmd('goto', Number(m.n) || 0);
