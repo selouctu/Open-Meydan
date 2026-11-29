@@ -8,6 +8,7 @@
   var cv = $('cv'), slideBox = $('slide'), crowd = $('crowd');
   var talk, T, S = null, theme = null, cur = { si: -1, phase: '', frag: -1, step: -1 }, mod = null, clockOff = 0;
   if (link.demo) document.body.classList.add('local');
+  if (/embed/.test(location.search)) document.body.classList.add('embed');
 
   // ---------- helpers ----------
   function el(tag, cls, text, parent) {

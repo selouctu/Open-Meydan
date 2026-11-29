@@ -28,3 +28,9 @@ button.on{background:#ece9f7;color:#1b1035}
   #stage{width:100%}
   .phone{height:600px}
 }
+
+/* Embedded on another page: only the stage */
+.embed{background:transparent}
+.embed .top,.embed .phonebox,.embed .hint{display:none}
+.embed .grid{display:block;padding:0}
+.embed #stage{width:100%;height:100vh;max-height:none;border-radius:0}

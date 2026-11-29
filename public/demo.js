@@ -79,7 +79,10 @@
     if (!on) return;
     (function next() {
       auto = setTimeout(function () {
-        if (room.R.cur >= room.steps.length - 1) { autoplay(false); return; }
+        if (room.R.cur >= room.steps.length - 1) {
+          if (!document.body.classList.contains('embed')) { autoplay(false); return; }
+          room.cmd('reset'); bots = []; resize(); asked = {};
+        }
         room.cmd('next'); next();
       }, dwell());
     })();
@@ -92,6 +95,11 @@
   fetch('demo/talk.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
     talk = t;
     var q = new URLSearchParams(location.search);
+    if (q.get('embed') === '1') {
+      document.body.classList.add('embed');
+      var sf = document.getElementById('stage'); sf.setAttribute('data-src', 'stage.html?local&embed');
+      document.getElementById('phone').removeAttribute('data-src');
+    }
     if (q.get('theme')) t.theme = q.get('theme');
     room = MeydanCore.createRoom(t, { filter: MeydanFilter });
     window.MeydanLocal = { room: room, assets: 'demo/assets/' };
@@ -114,6 +122,13 @@
     sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ Sound on' : '♪ Sound off'; $('snd').classList.toggle('on', sndOn);
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
+  // A page that embeds the demo can steer it: { meydan: 'theme', t: 'paper' } or { meydan: 'next' }
+  addEventListener('message', function (e) {
+    var m = e.data; if (!m || !room || e.origin !== location.origin) return;
+    if (m.meydan === 'theme') room.cmd('theme', m.t);
+    if (m.meydan === 'next') room.cmd('next');
+    if (m.meydan === 'goto') room.cmd('goto', Number(m.n) || 0);
+  });
   addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); room.cmd('next'); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); room.cmd('prev'); }

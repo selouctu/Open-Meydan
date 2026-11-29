@@ -237,3 +237,5 @@ h2{font-size:58px;max-width:1300px}
 #snd{position:fixed;left:12px;bottom:16px;z-index:20;font:600 13px system-ui;padding:6px 10px;border-radius:6px;border:1px solid rgba(127,127,127,.4);background:rgba(0,0,0,.35);color:#fff;opacity:.35;cursor:pointer}
 #snd:hover,#snd.on{opacity:.9}
 .local #snd{display:none}
+.embed #hud,.embed .bigjoin{display:none}
+.embed .t-title{grid-template-columns:1fr}
