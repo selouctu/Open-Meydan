@@ -51,8 +51,8 @@ when the server stops. A word filter keeps names, words and questions clean.
 You need [Node.js](https://nodejs.org) 18 or newer. There are no dependencies to install.
 
 ```bash
-git clone https://github.com/selouctu/open-meydan.git
-cd open-meydan
+git clone https://github.com/selouctu/Open-Meydan.git
+cd Open-Meydan
 MEYDAN_KEY=choose-a-secret node server.js
 ```
 
