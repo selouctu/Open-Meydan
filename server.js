@@ -14,6 +14,7 @@ const TALK_DIR = path.resolve(process.env.TALK || path.join(__dirname, 'talks', 
 const PUB = path.join(__dirname, 'public');
 const KEY = process.env.MEYDAN_KEY || crypto.randomBytes(9).toString('base64url');
 const MAX_PEOPLE = Number(process.env.MAX_PEOPLE || 500);
+const MAX_CONNS = MAX_PEOPLE * 2 + 50;
 
 const talk = JSON.parse(fs.readFileSync(path.join(TALK_DIR, 'talk.json'), 'utf8'));
 const room = Core.createRoom(talk, { filter: Filter, onlineOnly: true });
@@ -46,7 +47,11 @@ function file(res, full, cache) {
     res.end(buf);
   });
 }
-function inside(base, rel) { const f = path.normalize(path.join(base, rel)); return f.startsWith(base + path.sep) ? f : null; }
+function inside(base, rel) {
+  let d; try { d = decodeURIComponent(rel); } catch { return null; }   // malformed %-escapes must not crash the server
+  if (d.includes('\0')) return null;
+  const f = path.normalize(path.join(base, d)); return f.startsWith(base + path.sep) ? f : null;
+}
 
 // ---------- Live channels (Server-Sent Events) ----------
 const chans = { phone: new Set(), stage: new Set(), remote: new Set() };
@@ -90,7 +95,8 @@ function body(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x'), p = url.pathname;
+  let url; try { url = new URL(req.url, 'http://x'); } catch { return send(res, 400, 'Bad request'); }
+  const p = url.pathname;
   if (p === '/healthz') return send(res, 200, 'ok');
 
   if (req.method === 'GET' && PAGES[p]) return file(res, path.join(PUB, PAGES[p]));
@@ -101,8 +107,10 @@ const server = http.createServer(async (req, res) => {
     const role = url.searchParams.get('role');
     if (!chans[role]) return send(res, 400, { error: 'role' });
     if (role === 'remote' && !keyOk(url.searchParams.get('k'))) return send(res, 403, { error: 'key' });
+    if (chans.phone.size + chans.stage.size + chans.remote.size >= MAX_CONNS) return send(res, 503, { error: 'full' });
     sse(res); chans[role].add(res);
-    const id = String(url.searchParams.get('id') || '');
+    let id = String(url.searchParams.get('id') || '');
+    if (!/^[a-z0-9]{6,40}$/i.test(id)) id = '';
     if (role === 'phone' && id) { conns.set(id, (conns.get(id) || 0) + 1); room.setOnline(id, true); }
     emit(res, 'state', room.snapshot(role === 'phone' ? 'phone' : 'stage'));
     req.on('close', () => {
@@ -111,17 +119,18 @@ const server = http.createServer(async (req, res) => {
     });
     return;
   }
-  if (req.method === 'GET' && p === '/demo/talk.json') return file(res, path.join(__dirname, 'talks', 'demo', 'talk.json'));
+  const dm = req.method === 'GET' && p.match(/^\/demo\/talk(\.(?:de|tr))?\.json$/);
+  if (dm) return file(res, path.join(__dirname, 'talks', 'demo', 'talk' + (dm[1] || '') + '.json'));
   if (req.method === 'GET' && p.startsWith('/demo/assets/')) {
-    const f = inside(path.join(__dirname, 'talks', 'demo', 'assets'), decodeURIComponent(p.slice(13)));
+    const f = inside(path.join(__dirname, 'talks', 'demo', 'assets'), p.slice(13));
     return f ? file(res, f, 'public, max-age=3600') : send(res, 404, 'Not found');
   }
   if (req.method === 'GET' && p.startsWith('/talk-assets/')) {
-    const f = inside(path.join(TALK_DIR, 'assets'), decodeURIComponent(p.slice(13)));
+    const f = inside(path.join(TALK_DIR, 'assets'), p.slice(13));
     return f ? file(res, f, 'public, max-age=3600') : send(res, 404, 'Not found');
   }
   if (req.method === 'GET') {
-    const f = inside(PUB, decodeURIComponent(p));
+    const f = inside(PUB, p);
     return f ? file(res, f, p.startsWith('/fonts/') ? 'public, max-age=604800, immutable' : 'no-cache') : send(res, 404, 'Not found');
   }
 

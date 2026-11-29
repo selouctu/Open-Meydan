@@ -12,7 +12,8 @@
   var talk, T, S = null, theme = 'pixel', joined = false, mine = { ans: {}, team: {}, words: {}, votes: {}, asked: {} }, key = '';
   var LABEL = {
     en: { h: 'Skin', f: 'Hair', c: 'Hair colour', k: 'Top', x: 'Extra', s: 'Shoes', b: 'Beard', e: 'Extra colour', colour: 'Colour' },
-    de: { h: 'Haut', f: 'Frisur', c: 'Haarfarbe', k: 'Oberteil', x: 'Extra', s: 'Schuhe', b: 'Bart', e: 'Extrafarbe', colour: 'Farbe' }
+    de: { h: 'Haut', f: 'Frisur', c: 'Haarfarbe', k: 'Oberteil', x: 'Extra', s: 'Schuhe', b: 'Bart', e: 'Extrafarbe', colour: 'Farbe' },
+    tr: { h: 'Ten rengi', f: 'Saç', c: 'Saç rengi', k: 'Üst', x: 'Aksesuar', s: 'Ayakkabı', b: 'Sakal', e: 'Aksesuar rengi', colour: 'Renk' }
   };
   function avatar(box, look, name) {
     box.innerHTML = '<div class="fg" data-state="idle">' + Figur.svg(look) + '</div>';
@@ -22,7 +23,7 @@
   // ---------- builder ----------
   function builder() {
     $('room').hidden = true; $('build').hidden = false;
-    $('b-t').textContent = T('build'); $('b-s').textContent = T('buildSub'); $('rnd').textContent = '🎲 ' + T('random');
+    $('b-t').textContent = T('build'); $('b-s').textContent = T('buildSub'); $('rnd').textContent = T('random');
     $('n-l').textContent = T('name'); $('name').placeholder = T('nameHint'); $('go').textContent = T('enter'); $('priv').textContent = T('privacy');
     $('name').value = me.name || '';
     var L = LABEL[talk.lang] || LABEL.en, box = $('opts'); box.innerHTML = '';
@@ -138,7 +139,7 @@
       if (!fresh) { var tn = P.querySelector('.note'); if (tn) tn.textContent = T('total') + ': ' + (L.total || 0); return; }
       P.innerHTML = ''; head(P, s);
       if (ph === 'ready') { wait(T('ready'), T('tapHint')); return; }
-      if (ph === 'go') { tapButton(P, si, '👏', null); el('p', 'note', T('tapHint'), P); return; }
+      if (ph === 'go') { tapButton(P, si, T('clap'), null); el('p', 'note', T('tapHint'), P); return; }
       el('p', 'note', T('total') + ': ' + (L.total || 0), P);
     },
     tug: function (s, si, ph, L, fresh, P) {

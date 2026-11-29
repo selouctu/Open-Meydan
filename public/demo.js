@@ -6,8 +6,51 @@
     'Leon', 'Zara', 'Emre', 'Hana', 'David', 'Nia', 'Can', 'Inès', 'Malik', 'Sara', 'Theo', 'Aylin', 'Ravi', 'Maya', 'Jamal', 'Clara', 'Tariq',
     'Yara', 'Felix', 'Leyla', 'Arjun', 'Emma', 'Bilal', 'Chloé', 'Kofi', 'Ida', 'Selin', 'Marco', 'Rania', 'Oskar', 'Asha', 'Deniz', 'Paul',
     'Nour', 'Hugo', 'Esra', 'Kai', 'Lea', 'Samir', 'Mia', 'Tomás', 'Zeynep', 'Ben', 'Amina', 'Erik'];
-  var WORDS = ['inspiring', 'short', 'funny', 'honest', 'clear', 'personal', 'bold', 'interactive', 'stories', 'surprising', 'warm', 'useful', 'energy', 'short', 'stories', 'honest', 'funny'];
-  var QUESTIONS = ['Can I use this for a school class?', 'How do I put my own slides in?', 'Does it work without internet in the room?', 'Can I change the colours to match our brand?', 'What happens if 1,000 people join?'];
+  // Language: ?lang=de|tr|en, otherwise the browser language
+  var Q = new URLSearchParams(location.search);
+  var LANG = (Q.get('lang') || (navigator.language || 'en')).slice(0, 2).toLowerCase();
+  if (['en', 'de', 'tr'].indexOf(LANG) < 0) LANG = 'en';
+  var POOL = {
+    en: { words: ['inspiring', 'short', 'funny', 'honest', 'clear', 'personal', 'bold', 'interactive', 'stories', 'surprising', 'warm', 'useful', 'energy', 'short', 'stories', 'honest', 'funny'],
+      questions: ['Can I use this for a school class?', 'How do I put my own slides in?', 'Does it work without internet in the room?', 'Can I change the colours to match our brand?', 'What happens if 1,000 people join?'] },
+    de: { words: ['inspirierend', 'kurz', 'lustig', 'ehrlich', 'klar', 'persönlich', 'mutig', 'interaktiv', 'Geschichten', 'überraschend', 'herzlich', 'nützlich', 'Energie', 'kurz', 'Geschichten', 'ehrlich', 'lustig'],
+      questions: ['Kann ich das in der Schule nutzen?', 'Wie bekomme ich meine eigenen Folien rein?', 'Funktioniert das ohne Internet im Saal?', 'Kann ich die Farben an unsere Marke anpassen?', 'Was passiert, wenn 1.000 Leute mitmachen?'] },
+    tr: { words: ['ilham verici', 'kısa', 'eğlenceli', 'samimi', 'net', 'kişisel', 'cesur', 'etkileşimli', 'hikâyeler', 'şaşırtıcı', 'sıcak', 'faydalı', 'enerji', 'kısa', 'hikâyeler', 'samimi', 'eğlenceli'],
+      questions: ['Bunu okulda kullanabilir miyim?', 'Kendi slaytlarımı nasıl eklerim?', 'Salonda internet yoksa da çalışır mı?', 'Renkleri markamıza göre değiştirebilir miyim?', '1.000 kişi katılırsa ne olur?'] }
+  };
+  var WORDS = POOL[LANG].words, QUESTIONS = POOL[LANG].questions;
+  var UI = {
+    en: { tag: 'Live demo', about: 'About', you: 'This is you', next: 'Next', back: 'Back', auto: '▶ Autoplay', pause: '❚❚ Pause', on: '♪ On', off: '♪ Off', people: 'people', code: 'Get the code', world: 'World',
+      kind: { title: 'Start', text: 'Slides', poll: 'Poll', quiz: 'Quiz', scale: 'Scale', applause: 'Applause meter', tug: 'Tug of war', words: 'Word cloud', qa: 'Questions', timer: 'Timer', leaderboard: 'Leaderboard', end: 'Done', image: 'Image' },
+      first: 'First pick a name and build your character on the phone. It walks onto the stage.', spot: 'The spotlight draws one person from the room. Maybe you.',
+      revQuiz: 'Right answers cheer. Press Next.', rev: 'The results are in. Press Next.', result: 'That was the room. Press Next.',
+      title: 'There you are, with a "You" above your head. Press Next to start the tour.', text: 'A normal slide. Each Next reveals one point.',
+      poll: 'Tap an answer on the phone and watch your character walk over to it.', quiz: 'Pick the right answer. Fast correct answers win the leaderboard.',
+      scale: 'Slide to your number and press Send. You will stand above it.', appGo: 'Tap the big button as fast as you can!', app: 'Get ready to clap. Next starts the meter.',
+      tugGo: 'Pull! Tap as fast as you can.', tug: 'Pick a side on the phone. Next starts the game.', words: 'Type up to three words. The common ones grow.',
+      qa: 'Ask the speaker something or vote a question up.', timerRun: 'The clock runs on the big screen. Press Next when you are done.', timer: 'A countdown for group work. Next starts it.',
+      leaderboard: 'The quiz winners. Your place is on the phone.', end: 'That was the tour. Like it? It is free and open source.', press: 'Press Next.' },
+    de: { tag: 'Live-Demo', about: 'Über das Projekt', you: 'Das bist du', next: 'Weiter', back: 'Zurück', auto: '▶ Automatisch', pause: '❚❚ Pause', on: '♪ An', off: '♪ Aus', people: 'Leute', code: 'Zum Code', world: 'Welt',
+      kind: { title: 'Start', text: 'Folie', poll: 'Umfrage', quiz: 'Quiz', scale: 'Skala', applause: 'Applaus-Meter', tug: 'Tauziehen', words: 'Wortwolke', qa: 'Fragen', timer: 'Timer', leaderboard: 'Bestenliste', end: 'Fertig', image: 'Bild' },
+      first: 'Gib zuerst auf dem Handy deinen Namen ein und bau deine Figur. Sie läuft dann auf die Bühne.', spot: 'Das Spotlight lost eine Person aus dem Saal aus. Vielleicht dich.',
+      revQuiz: 'Wer richtig lag, jubelt. Weiter mit „Weiter“.', rev: 'Das Ergebnis steht. Weiter mit „Weiter“.', result: 'So laut war der Saal. Weiter mit „Weiter“.',
+      title: 'Da bist du, mit einem „Du“ über dem Kopf. Mit „Weiter“ startet die Tour.', text: 'Eine normale Folie. Jedes „Weiter“ zeigt einen Punkt mehr.',
+      poll: 'Tippe auf dem Handy eine Antwort an und sieh zu, wie deine Figur hinläuft.', quiz: 'Wähle die richtige Antwort. Wer schnell richtig liegt, gewinnt die Bestenliste.',
+      scale: 'Schieb auf deine Zahl und tippe auf Senden. Du stellst dich darüber.', appGo: 'Tippe so schnell du kannst auf den großen Knopf!', app: 'Mach dich bereit zum Klatschen. „Weiter“ startet das Meter.',
+      tugGo: 'Zieh! Tippe so schnell du kannst.', tug: 'Wähle auf dem Handy eine Seite. „Weiter“ startet das Spiel.', words: 'Schreib bis zu drei Wörter. Häufige Wörter wachsen.',
+      qa: 'Stell dem Speaker eine Frage oder stimme eine Frage hoch.', timerRun: 'Die Uhr läuft auf der Leinwand. Wenn ihr fertig seid, „Weiter“.', timer: 'Ein Countdown für Gruppenarbeit. „Weiter“ startet ihn.',
+      leaderboard: 'Die Quiz-Sieger. Deinen Platz siehst du auf dem Handy.', end: 'Das war die Tour. Gefällt es dir? Es ist kostenlos und Open Source.', press: 'Weiter mit „Weiter“.' },
+    tr: { tag: 'Canlı demo', about: 'Proje hakkında', you: 'Bu sensin', next: 'İleri', back: 'Geri', auto: '▶ Otomatik', pause: '❚❚ Durdur', on: '♪ Açık', off: '♪ Kapalı', people: 'kişi', code: 'Koda git', world: 'Dünya',
+      kind: { title: 'Başlangıç', text: 'Slayt', poll: 'Anket', quiz: 'Bilgi yarışması', scale: 'Ölçek', applause: 'Alkışmetre', tug: 'Halat çekme', words: 'Kelime bulutu', qa: 'Sorular', timer: 'Zamanlayıcı', leaderboard: 'Liderlik tablosu', end: 'Bitti', image: 'Görsel' },
+      first: 'Önce telefonda adını yaz ve karakterini oluştur. Karakterin sahneye yürüyecek.', spot: 'Spot ışığı salondan bir kişiyi seçiyor. Belki de seni.',
+      revQuiz: 'Doğru bilenler seviniyor. “İleri”ye bas.', rev: 'Sonuçlar belli oldu. “İleri”ye bas.', result: 'Salon böyleydi. “İleri”ye bas.',
+      title: 'İşte buradasın, başının üstünde “Sen” yazıyor. Tura başlamak için “İleri”ye bas.', text: 'Normal bir slayt. Her “İleri” bir maddeyi daha gösterir.',
+      poll: 'Telefonda bir cevaba dokun ve karakterinin oraya yürüyüşünü izle.', quiz: 'Doğru cevabı seç. Hızlı ve doğru cevaplayanlar liderlik tablosunu kazanır.',
+      scale: 'Sayını seç ve Gönder’e bas. Karakterin o sayının üstünde duracak.', appGo: 'Büyük butona olabildiğince hızlı bas!', app: 'Alkışa hazırlan. “İleri” ölçeri başlatır.',
+      tugGo: 'Çek! Olabildiğince hızlı bas.', tug: 'Telefonda bir taraf seç. “İleri” oyunu başlatır.', words: 'En fazla üç kelime yaz. Sık yazılanlar büyür.',
+      qa: 'Konuşmacıya bir soru sor ya da bir soruya oy ver.', timerRun: 'Süre büyük ekranda işliyor. Bitince “İleri”ye bas.', timer: 'Grup çalışması için geri sayım. “İleri” başlatır.',
+      leaderboard: 'Yarışmanın kazananları. Sıralamanı telefonda görebilirsin.', end: 'Tur bu kadar. Beğendin mi? Ücretsiz ve açık kaynak.', press: '“İleri”ye bas.' }
+  }[LANG];
   var room, talk, pending = [], bots = [], target = 28, sizes = [28, 80, 8], auto = null;
 
   function rnd(n) { return Math.floor(Math.random() * n); }
@@ -20,7 +63,7 @@
     while (bots.length > target) { var b = bots.pop(); room.cmd('kick', b.id); }
     var need = target - bots.length, k = 0, start = bots.length;
     (function step() { if (k >= need || bots.length >= target) return; addBot(start + k); k++; setTimeout(step, 120 + rnd(260)); })();
-    $('crowdb').textContent = target + ' people';
+    $('crowdb').textContent = target + ' ' + UI.people;
   }
 
   // Each bot takes part at its own pace
@@ -110,7 +153,7 @@
     })();
   }
   function autoplay(on) {
-    clearTimeout(auto); auto = null; $('auto').classList.toggle('on', on); $('auto').textContent = on ? '❚❚ Pause' : '▶ Autoplay';
+    clearTimeout(auto); auto = null; $('auto').classList.toggle('on', on); $('auto').textContent = on ? UI.pause : UI.auto;
     if (!on) return;
     (function next() {
       auto = setTimeout(function () {
@@ -124,29 +167,18 @@
   }
 
   // A short line under the stage that says what to do right now
-  var KIND = { title: 'Start', text: 'Slides', poll: 'Poll', quiz: 'Quiz', scale: 'Scale', applause: 'Applause meter', tug: 'Tug of war',
-    words: 'Word cloud', qa: 'Questions', timer: 'Timer', leaderboard: 'Leaderboard', end: 'Done', image: 'Image' };
   function coachText(s, ph) {
     var me = window.MeydanLocal && MeydanLocal.me;
-    if (!me && s.type !== 'end') return 'First pick a name and build your character on the phone. It walks onto the stage.';
-    if (ph === 'spotlight') return 'The spotlight draws one person from the room. Maybe you.';
-    if (ph === 'reveal') return s.type === 'quiz' ? 'Right answers cheer. Press Next.' : 'The results are in. Press Next.';
-    if (ph === 'result') return 'That was the room. Press Next.';
+    if (!me && s.type !== 'end') return UI.first;
+    if (ph === 'spotlight') return UI.spot;
+    if (ph === 'reveal') return s.type === 'quiz' ? UI.revQuiz : UI.rev;
+    if (ph === 'result') return UI.result;
     switch (s.type) {
-      case 'title': return 'There you are, with a "You" above your head. Press Next to start the tour.';
-      case 'text': return 'A normal slide. Each Next reveals one point.';
-      case 'poll': return 'Tap an answer on the phone and watch your character walk over to it.';
-      case 'quiz': return 'Pick the right answer. Fast correct answers win the leaderboard.';
-      case 'scale': return 'Slide to your number and press Send. You will stand above it.';
-      case 'applause': return ph === 'go' ? 'Tap the big button as fast as you can!' : 'Get ready to clap. Next starts the meter.';
-      case 'tug': return ph === 'go' ? 'Pull! Tap as fast as you can.' : 'Pick a side on the phone. Next starts the game.';
-      case 'words': return 'Type up to three words. The common ones grow.';
-      case 'qa': return 'Ask the speaker something or vote a question up.';
-      case 'timer': return ph === 'run' ? 'The clock runs on the big screen. Press Next when you are done.' : 'A countdown for group work. Next starts it.';
-      case 'leaderboard': return 'The quiz winners. Your place is on the phone.';
-      case 'end': return 'That was the tour. Like it? It is free and open source.';
+      case 'applause': return ph === 'go' ? UI.appGo : UI.app;
+      case 'tug': return ph === 'go' ? UI.tugGo : UI.tug;
+      case 'timer': return ph === 'run' ? UI.timerRun : UI.timer;
     }
-    return 'Press Next.';
+    return UI[s.type] || UI.press;
   }
   var lastCoach = '';
   function ui() {
@@ -156,15 +188,22 @@
     $('themeSel').value = room.R.theme;
     var txt = coachText(s, st.phase);
     if (txt !== lastCoach) {
-      lastCoach = txt; $('coach').textContent = txt; $('kind').textContent = KIND[s.type] || s.type;
+      lastCoach = txt; $('coach').textContent = txt; $('kind').textContent = UI.kind[s.type] || s.type;
       var c = document.querySelector('.coach'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
     }
     $('cta').hidden = s.type !== 'end';
     $('next').disabled = room.R.cur >= room.steps.length - 1; $('prev').disabled = room.R.cur === 0;
   }
-  fetch('demo/talk.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
+  // Static labels of the page
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-ui]').forEach(function (e) { var v = UI[e.getAttribute('data-ui')]; if (typeof v === 'string') e.textContent = v; });
+  $('prev').setAttribute('aria-label', UI.back);
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    var u = new URLSearchParams(location.search); u.set('lang', a.dataset.l); a.href = '?' + u.toString(); a.classList.toggle('on', a.dataset.l === LANG);
+  });
+  fetch('demo/talk' + (LANG === 'en' ? '' : '.' + LANG) + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
     talk = t;
-    var q = new URLSearchParams(location.search);
+    var q = Q;
     if (q.get('embed') === '1') {
       document.body.classList.add('embed');
       var sf = document.getElementById('stage'); sf.setAttribute('data-src', sf.getAttribute('data-src') + '&embed');
@@ -192,7 +231,7 @@
   document.querySelectorAll('#themes button').forEach(function (b) { b.onclick = function () { room.cmd('theme', b.dataset.t); }; });
   var sndOn = false;
   $('snd').onclick = function () {
-    sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ On' : '♪ Off'; $('snd').classList.toggle('on', sndOn);
+    sndOn = !sndOn; $('snd').textContent = sndOn ? UI.on : UI.off; $('snd').classList.toggle('on', sndOn);
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
   // A page that embeds the demo can steer it: { meydan: 'theme', t: 'meydan' } or { meydan: 'next' }

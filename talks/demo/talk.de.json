@@ -1,0 +1,131 @@
+{
+  "title": "Bring den Saal zum Mitreden",
+  "speaker": "Dein Name",
+  "lang": "de",
+  "theme": "pixel",
+  "sound": true,
+  "joinUrl": "",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Open Meydan Demo",
+      "title": "Bring den Saal zum Mitreden",
+      "subtitle": "Eine Tour in drei Minuten. Mach mit dem Handy mit und sieh zu, wie du auf die Bühne läufst.",
+      "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+    },
+    {
+      "type": "text",
+      "eyebrow": "Die Idee",
+      "title": "Ein Meydan ist der offene Platz mitten in der Stadt",
+      "points": [
+        "In Istanbul, Teheran, Kairo und Sarajevo hat jede Stadt einen",
+        "Hier treffen sich Menschen, diskutieren, handeln und feiern",
+        "Open Meydan macht aus deinem Publikum genau so einen Platz"
+      ],
+      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+    },
+    {
+      "type": "poll",
+      "eyebrow": "Umfrage",
+      "question": "Von wo schaust du zu?",
+      "options": [
+        "Büro",
+        "Zuhause",
+        "Unterwegs",
+        "Irgendwo Überraschendes"
+      ],
+      "spotlight": true,
+      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+    },
+    {
+      "type": "scale",
+      "eyebrow": "Skala",
+      "question": "Wie viel Energie hast du gerade?",
+      "min": 0,
+      "max": 10,
+      "labels": [
+        "Brauche Kaffee",
+        "Bereit zum Sprint"
+      ],
+      "notes": "Everyone stands above their number. The reveal drops the average."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Quiz",
+      "question": "Wie viele Leute passen in einen Raum?",
+      "options": [
+        "50 im Gratis-Tarif",
+        "500 als Standard, auf Wunsch mehr",
+        "5.000, aber nur mit Lizenz"
+      ],
+      "correct": 1,
+      "explain": "Es gibt keine Tarife und keine Lizenzgebühren. Es ist Open Source. Eine Einstellung, MAX_PEOPLE, legt die Grenze fest.",
+      "spotlight": true,
+      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+    },
+    {
+      "type": "applause",
+      "eyebrow": "Applaus-Meter",
+      "title": "Applaus für die Person neben dir",
+      "seconds": 10,
+      "notes": "First click: get ready. Second click: ten seconds of tapping. Third click: the result."
+    },
+    {
+      "type": "tug",
+      "eyebrow": "Tauziehen",
+      "question": "Was bleibt von einem Vortrag hängen?",
+      "teams": [
+        "Folien",
+        "Geschichten"
+      ],
+      "seconds": 15,
+      "notes": "People pick a side first. Then both teams tap to pull the rope."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Wortwolke",
+      "question": "Beschreib deinen perfekten Vortrag in einem Wort",
+      "max": 3,
+      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Fragen",
+      "title": "Frag mich alles",
+      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Timer",
+      "title": "Dreh dich zu deinem Nachbarn: eine Idee, die du mitnimmst",
+      "seconds": 30,
+      "notes": "Big countdown for group work. The last five seconds tick."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Letztes Quiz",
+      "question": "Was bedeutet Meydan?",
+      "options": [
+        "Eine Kaffeesorte",
+        "Ein öffentlicher Platz",
+        "Eine Trommel"
+      ],
+      "correct": 1,
+      "explain": "Meydan, Maidan, Midan: der offene Platz, an dem eine Stadt zusammenkommt.",
+      "notes": "Second quiz, so the leaderboard gets exciting."
+    },
+    {
+      "type": "leaderboard",
+      "title": "Wer wusste am meisten?",
+      "notes": "Top three stand on the podium."
+    },
+    {
+      "type": "end",
+      "eyebrow": "Open Source, MIT-Lizenz",
+      "title": "Jetzt mach es zu deinem",
+      "subtitle": "Eine JSON-Datei für deinen Vortrag, ein Befehl zum Starten. Sechs Welten, zehn Interaktionen.",
+      "link": "https://github.com/selouctu/Open-Meydan",
+      "notes": "Thank you."
+    }
+  ]
+}

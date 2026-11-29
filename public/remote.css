@@ -11,7 +11,7 @@ header{display:flex;gap:14px;align-items:center;font-size:14px;color:#94a3b8;mar
 header b{color:#fff}
 #clock{margin-left:auto;font-variant-numeric:tabular-nums}
 .now{background:#1e293b;border-radius:14px;padding:16px}
-.kind{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#60a5fa}
+.kind{font-size:13px;font-weight:600;color:#60a5fa}
 .now h1{font-size:22px;line-height:1.25;margin-top:6px}
 #live{margin-top:10px;font-size:15px;color:#cbd5e1;display:grid;gap:4px}
 #live .bar{height:8px;border-radius:4px;background:#334155;overflow:hidden}

@@ -6,11 +6,11 @@ Open Meydan is a free, self-hosted tool for live talks. People scan a QR code, b
 and that character walks onto your stage. From then on the audience is part of the show: when they vote, their
 characters walk under their answer. The bar chart is made of people.
 
-[**Try the demo in your browser**](https://start.selimucar.de/open-meydan/demo/) (no install, simulated audience)
+[**Try the demo in your browser**](https://start.selimucar.de/open-meydan/demo/) (no install, simulated audience, in English, German or Turkish)
 
 ![Poll in the night world](docs/img/poll-night.jpg)
 
-> A *meydan* is the open square in the middle of town. You find one in Turkish, Arabic, Persian and Balkan cities.
+> A *meydan* is the open square in the middle of town. You find one in Istanbul, Tehran, Cairo and Sarajevo.
 > It is where people meet, argue, trade and celebrate. This tool turns your audience into one.
 
 ## What you get
@@ -102,7 +102,7 @@ A talk is one JSON file. Copy `talks/demo`, change the slides, start the server 
 }
 ```
 
-All slide types and fields: [docs/TALK_FORMAT.md](docs/TALK_FORMAT.md). The interface speaks English and German (`"lang": "de"`).
+All slide types and fields: [docs/TALK_FORMAT.md](docs/TALK_FORMAT.md). The interface speaks English, German and Turkish (`"lang": "en"`, `"de"` or `"tr"`). The demo talk comes in all three languages.
 
 ## Keyboard on the stage
 

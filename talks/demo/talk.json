@@ -18,7 +18,7 @@
       "eyebrow": "The idea",
       "title": "A meydan is the open square in the middle of town",
       "points": [
-        "Turkish, Arabic, Persian, Balkan cities: everyone has one",
+        "Istanbul, Tehran, Cairo, Sarajevo: every city has one",
         "It is where people meet, argue, trade and celebrate",
         "Open Meydan turns your audience into one"
       ],
@@ -28,7 +28,12 @@
       "type": "poll",
       "eyebrow": "Poll",
       "question": "Where are you watching from?",
-      "options": ["Office", "Home", "On the move", "Somewhere surprising"],
+      "options": [
+        "Office",
+        "Home",
+        "On the move",
+        "Somewhere surprising"
+      ],
       "spotlight": true,
       "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
     },
@@ -38,14 +43,21 @@
       "question": "How much energy do you have right now?",
       "min": 0,
       "max": 10,
-      "labels": ["Need coffee", "Ready to run"],
+      "labels": [
+        "Need coffee",
+        "Ready to run"
+      ],
       "notes": "Everyone stands above their number. The reveal drops the average."
     },
     {
       "type": "quiz",
       "eyebrow": "Quiz",
       "question": "How many people can join one room?",
-      "options": ["50 on the free plan", "500 by default, more if you like", "5,000, but only with a licence"],
+      "options": [
+        "50 on the free plan",
+        "500 by default, more if you like",
+        "5,000, but only with a licence"
+      ],
       "correct": 1,
       "explain": "There are no plans and no licence fees. It is open source. One setting, MAX_PEOPLE, sets the limit.",
       "spotlight": true,
@@ -62,7 +74,10 @@
       "type": "tug",
       "eyebrow": "Tug of war",
       "question": "What makes a talk stick?",
-      "teams": ["Slides", "Stories"],
+      "teams": [
+        "Slides",
+        "Stories"
+      ],
       "seconds": 15,
       "notes": "People pick a side first. Then both teams tap to pull the rope."
     },
@@ -90,7 +105,11 @@
       "type": "quiz",
       "eyebrow": "Last quiz",
       "question": "What does meydan mean?",
-      "options": ["A kind of coffee", "A public square", "A drum"],
+      "options": [
+        "A kind of coffee",
+        "A public square",
+        "A drum"
+      ],
       "correct": 1,
       "explain": "Meydan, maidan, midan: the open square where a city comes together.",
       "notes": "Second quiz, so the leaderboard gets exciting."
@@ -104,7 +123,7 @@
       "type": "end",
       "eyebrow": "Open source, MIT licence",
       "title": "Now make it yours",
-      "subtitle": "One JSON file for your talk, one command to run it. Four worlds, ten interactions.",
+      "subtitle": "One JSON file for your talk, one command to run it. Six worlds, ten interactions.",
       "link": "https://github.com/selouctu/Open-Meydan",
       "notes": "Thank you."
     }

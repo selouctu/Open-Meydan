@@ -10,7 +10,7 @@ const talk = path.resolve(process.argv[2] || path.join(root, 'talks', 'demo'));
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'public'), out, { recursive: true });
 fs.mkdirSync(path.join(out, 'demo'), { recursive: true });
-fs.copyFileSync(path.join(talk, 'talk.json'), path.join(out, 'demo', 'talk.json'));
+for (const f of fs.readdirSync(talk).filter((x) => /^talk(\.[a-z]{2})?\.json$/.test(x))) fs.copyFileSync(path.join(talk, f), path.join(out, 'demo', f));
 if (fs.existsSync(path.join(talk, 'assets'))) fs.cpSync(path.join(talk, 'assets'), path.join(out, 'demo', 'assets'), { recursive: true });
 // Cache busting: every local script and stylesheet gets ?v=<content hash>, so browsers never mix old and new files
 const crypto = require('node:crypto');
@@ -22,7 +22,7 @@ for (const f of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) {
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/((?:src|href)="(?!https?:|\/)[^"?]+\.(?:js|css))"/g, '$1?v=' + v + '"'));
 }
 const dj = path.join(out, 'demo.js');
-fs.writeFileSync(dj, fs.readFileSync(dj, 'utf8').replace("'demo/talk.json'", "'demo/talk.json?v=" + v + "'").replace(/'(stage|phone)\.html\?local/g, "'$1.html?v=" + v + "&local"));
+fs.writeFileSync(dj, fs.readFileSync(dj, 'utf8').replace("'.json', { cache", "'.json?v=" + v + "', { cache").replace(/'(stage|phone)\.html\?local/g, "'$1.html?v=" + v + "&local"));
 fs.copyFileSync(path.join(out, 'demo.html'), path.join(out, 'index.html'));
 console.log('Version ' + v);
 console.log('Static demo written to ' + path.relative(process.cwd(), out) + '/ (open index.html through any web server)');

@@ -1,0 +1,131 @@
+{
+  "title": "Salon da söz alsın",
+  "speaker": "Senin adın",
+  "lang": "tr",
+  "theme": "pixel",
+  "sound": true,
+  "joinUrl": "",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Open Meydan Demo",
+      "title": "Salon da söz alsın",
+      "subtitle": "Üç dakikalık bir tur. Telefonla katıl ve sahneye nasıl yürüdüğünü izle.",
+      "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+    },
+    {
+      "type": "text",
+      "eyebrow": "Fikir",
+      "title": "Meydan, şehrin ortasındaki açık alandır",
+      "points": [
+        "İstanbul, Tahran, Kahire, Saraybosna: her şehrin bir meydanı var",
+        "İnsanlar orada buluşur, tartışır, alışveriş yapar ve kutlar",
+        "Open Meydan, dinleyicilerini tam böyle bir meydana dönüştürür"
+      ],
+      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+    },
+    {
+      "type": "poll",
+      "eyebrow": "Anket",
+      "question": "Nereden izliyorsun?",
+      "options": [
+        "Ofis",
+        "Ev",
+        "Yolda",
+        "Şaşırtıcı bir yer"
+      ],
+      "spotlight": true,
+      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+    },
+    {
+      "type": "scale",
+      "eyebrow": "Ölçek",
+      "question": "Şu an ne kadar enerjin var?",
+      "min": 0,
+      "max": 10,
+      "labels": [
+        "Kahve lazım",
+        "Koşmaya hazırım"
+      ],
+      "notes": "Everyone stands above their number. The reveal drops the average."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Bilgi yarışması",
+      "question": "Bir odaya kaç kişi katılabilir?",
+      "options": [
+        "Ücretsiz pakette 50",
+        "Varsayılan 500, istersen daha fazla",
+        "5.000, ama sadece lisansla"
+      ],
+      "correct": 1,
+      "explain": "Ne paket var ne lisans ücreti. Açık kaynak. Tek bir ayar, MAX_PEOPLE, sınırı belirler.",
+      "spotlight": true,
+      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+    },
+    {
+      "type": "applause",
+      "eyebrow": "Alkışmetre",
+      "title": "Yanındaki kişi için büyük bir alkış",
+      "seconds": 10,
+      "notes": "First click: get ready. Second click: ten seconds of tapping. Third click: the result."
+    },
+    {
+      "type": "tug",
+      "eyebrow": "Halat çekme",
+      "question": "Bir konuşmadan akılda ne kalır?",
+      "teams": [
+        "Slaytlar",
+        "Hikâyeler"
+      ],
+      "seconds": 15,
+      "notes": "People pick a side first. Then both teams tap to pull the rope."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Kelime bulutu",
+      "question": "Mükemmel bir konuşmayı tek kelimeyle anlat",
+      "max": 3,
+      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Sorular",
+      "title": "Bana her şeyi sorabilirsin",
+      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Zamanlayıcı",
+      "title": "Yanındakine dön: buradan alıp götüreceğin bir fikir",
+      "seconds": 30,
+      "notes": "Big countdown for group work. The last five seconds tick."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Son soru",
+      "question": "Meydan ne demek?",
+      "options": [
+        "Bir kahve çeşidi",
+        "Açık bir şehir alanı",
+        "Bir davul"
+      ],
+      "correct": 1,
+      "explain": "Meydan, maidan, midan: şehrin bir araya geldiği açık alan.",
+      "notes": "Second quiz, so the leaderboard gets exciting."
+    },
+    {
+      "type": "leaderboard",
+      "title": "En çok kim bildi?",
+      "notes": "Top three stand on the podium."
+    },
+    {
+      "type": "end",
+      "eyebrow": "Açık kaynak, MIT lisansı",
+      "title": "Şimdi sıra sende",
+      "subtitle": "Konuşman için tek bir JSON dosyası, başlatmak için tek bir komut. Altı dünya, on etkileşim.",
+      "link": "https://github.com/selouctu/Open-Meydan",
+      "notes": "Thank you."
+    }
+  ]
+}
