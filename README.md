@@ -30,17 +30,17 @@ characters walk under their answer. The bar chart is made of people.
 | **Timer** | Big countdown for group work |
 | **Leaderboard** | Podium for the quiz winners |
 
-**Four pixel worlds**, switchable live from the remote
+**Six worlds**, switchable live from the remote
 
-| Meydan | Night |
-|---|---|
-| ![Meydan](docs/img/leaderboard-meydan.jpg) | ![Night](docs/img/poll-night.jpg) |
-| **Day** | **Business** |
-| ![Day](docs/img/scale-day.jpg) | ![Business](docs/img/quiz-business.jpg) |
+| Night | Meydan | Game Boy |
+|---|---|---|
+| ![Night](docs/img/poll-night.jpg) | ![Meydan](docs/img/tug-meydan.jpg) | ![Game Boy](docs/img/scale-gameboy.jpg) |
+| **Classic** | **Red Dot** | **Business** |
+| ![Classic](docs/img/quiz-classic.jpg) | ![Red Dot](docs/img/poll-reddot.jpg) | ![Business](docs/img/quiz-business.jpg) |
 
-The crowd is always the same pixel characters. The world around them changes: a starry night, the square at dusk with
-lanterns and blue tiles, a bright sky for daylight rooms, and calm navy for boardrooms. Only big headings use the pixel
-font. Everything people have to read is set in a plain, clear font.
+The crowd is always the same pixel characters. The world around them changes: a starry night, the square at dusk,
+four shades of green, white slides like a classic deck, a black stage with one red circle, and calm navy for boardrooms.
+Everything people have to read is set in a plain, clear font.
 
 **A remote on your phone** with your speaker notes, next and back, live results, the spotlight draw and pinning questions.
 
@@ -92,7 +92,7 @@ A talk is one JSON file. Copy `talks/demo`, change the slides, start the server 
   "title": "Make the room talk back",
   "speaker": "Your name",
   "lang": "en",
-  "theme": "day",
+  "theme": "classic",
   "slides": [
     { "type": "title", "title": "Make the room talk back" },
     { "type": "poll", "question": "Where are you from?", "options": ["North", "South", "East", "West"] },

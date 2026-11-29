@@ -187,7 +187,7 @@
         (s.options || []).forEach(function (o, k) {
           var x = 80 + k * (cw + gap), col = el('div', 'col', null, box);
           col.style.setProperty('--oc', optColor(k)); pos(col, x + 6, null, cw - 12); self.cols.push(col);
-          var c = el('div', 'opt', null, box); c.style.setProperty('--oc', optColor(k)); pos(c, x, null, cw);
+          var c = el('div', 'opt', null, box); c.style.setProperty('--oc', optColor(k)); c.setAttribute('data-k', k % 6); pos(c, x, null, cw);
           el('div', 'k', String.fromCharCode(65 + k), c); el('div', 'l', o, c); self.cards.push({ el: c, pc: el('div', 'pc', '', c), x: x });
         });
         if (s.type === 'quiz' && s.explain) this.ex = el('div', 'explain', s.explain, box);
@@ -508,7 +508,7 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); cmd('prev'); }
     else if (k === 'b' || k === 'B' || k === '.') cmd('black');
     else if (k === 'd' || k === 'D') cmd('draw');
-    else if (k === 't' || k === 'T') { var L = ['pixel', 'meydan', 'day', 'business']; cmd('theme', L[(L.indexOf(theme) + 1) % 4]); }
+    else if (k === 't' || k === 'T') { var L = ['pixel', 'meydan', 'gameboy', 'classic', 'reddot', 'business']; cmd('theme', L[(L.indexOf(theme) + 1) % L.length]); }
     else if (k === 's' || k === 'S') sound(!MeydanSfx.on);
     else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); }
   });

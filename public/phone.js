@@ -95,7 +95,7 @@
       if (fresh) {
         P.innerHTML = ''; head(P, s); var box = el('div', 'choices', null, P);
         (s.options || []).forEach(function (o, k) {
-          var b = el('button', 'choice', null, box); b.type = 'button'; b.style.setProperty('--oc', color(k));
+          var b = el('button', 'choice', null, box); b.type = 'button'; b.style.setProperty('--oc', color(k)); b.setAttribute('data-k', k % 6);
           el('i', 'fill', null, b); el('div', 'k', String.fromCharCode(65 + k), b); el('span', null, o, b); el('b', 'pc', '', b);
           b.onclick = function () {
             if (ph !== 'open') return;

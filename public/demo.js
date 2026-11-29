@@ -195,7 +195,7 @@
     sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ On' : '♪ Off'; $('snd').classList.toggle('on', sndOn);
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
-  // A page that embeds the demo can steer it: { meydan: 'theme', t: 'day' } or { meydan: 'next' }
+  // A page that embeds the demo can steer it: { meydan: 'theme', t: 'meydan' } or { meydan: 'next' }
   function handle(m) {
     if (m.meydan === 'theme') room.cmd('theme', m.t);
     if (m.meydan === 'next') room.cmd('next');
