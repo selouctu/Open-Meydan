@@ -17,7 +17,7 @@
       send: 'Send', askPh: 'Your question to the speaker', sent: 'Sent!', wordsPh: 'One word', wordsSent: 'Your words are on screen.',
       scaleSend: 'Send', place: 'Your place', points: 'correct', thanks: 'Thanks for being part of it!', tapHint: 'Tap the button as fast as you can',
       teamPicked: 'You are on team', waitGo: 'Wait for the start signal', spotYou: 'It’s you! Look at the stage.', privacy: 'No login, no tracking, just your first name.',
-      demoJoin: 'Join with the phone on the right', lv0: 'Polite', lv1: 'Warm', lv2: 'Loud', lv3: 'Thunder', lv4: 'Standing ovation',
+      demoJoin: 'Join with the phone in this demo', you: 'You', lv0: 'Polite', lv1: 'Warm', lv2: 'Loud', lv3: 'Thunder', lv4: 'Standing ovation',
       qBad: 'Please put that another way.', pulls: 'pulls', team: 'Team', joined: 'joined', left: 'left', peak: 'Peak', total: 'Total'
     },
     de: {
@@ -34,7 +34,7 @@
       send: 'Senden', askPh: 'Deine Frage an den Speaker', sent: 'Gesendet!', wordsPh: 'Ein Wort', wordsSent: 'Deine Wörter sind vorne.',
       scaleSend: 'Senden', place: 'Dein Platz', points: 'richtig', thanks: 'Danke fürs Mitmachen!', tapHint: 'Tippe so schnell du kannst',
       teamPicked: 'Du bist im Team', waitGo: 'Warte auf das Startsignal', spotYou: 'Du bist dran! Schau nach vorne.', privacy: 'Ohne Anmeldung, ohne Tracking, nur mit Vornamen.',
-      demoJoin: 'Mach mit dem Handy rechts mit', lv0: 'Höflich', lv1: 'Warm', lv2: 'Laut', lv3: 'Donner', lv4: 'Standing Ovations',
+      demoJoin: 'Mach mit dem Handy in der Demo mit', you: 'Du', lv0: 'Höflich', lv1: 'Warm', lv2: 'Laut', lv3: 'Donner', lv4: 'Standing Ovations',
       qBad: 'Bitte formuliere das anders.', pulls: 'Züge', team: 'Team', joined: 'dabei', left: 'übrig', peak: 'Spitze', total: 'Gesamt'
     }
   };

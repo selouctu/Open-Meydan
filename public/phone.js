@@ -47,7 +47,7 @@
     link.post('join', { id: me.id, name: n, look: me.look }).then(function (r) {
       $('go').disabled = false;
       if (!r.ok) { err.hidden = false; err.textContent = r.error === 'name' ? T('nameBad') : (r.error || 'Error'); return; }
-      err.hidden = true; me.name = n; joined = true; save(); room();
+      err.hidden = true; me.name = n; joined = true; save(); link.setMe(me.id); room();
     });
   };
   $('edit').onclick = builder;

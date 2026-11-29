@@ -20,7 +20,7 @@
     while (bots.length > target) { var b = bots.pop(); room.cmd('kick', b.id); }
     var need = target - bots.length, k = 0, start = bots.length;
     (function step() { if (k >= need || bots.length >= target) return; addBot(start + k); k++; setTimeout(step, 120 + rnd(260)); })();
-    $('crowdb').textContent = 'Audience: ' + target;
+    $('crowdb').textContent = target + ' people';
   }
 
   // Each bot takes part at its own pace
@@ -88,9 +88,44 @@
     })();
   }
 
+  // A short line under the stage that says what to do right now
+  var KIND = { title: 'Start', text: 'Slides', poll: 'Poll', quiz: 'Quiz', scale: 'Scale', applause: 'Applause meter', tug: 'Tug of war',
+    words: 'Word cloud', qa: 'Questions', timer: 'Timer', leaderboard: 'Leaderboard', end: 'Done', image: 'Image' };
+  function coachText(s, ph) {
+    var me = window.MeydanLocal && MeydanLocal.me;
+    if (!me && s.type !== 'end') return 'First pick a name and build your character on the phone. It walks onto the stage.';
+    if (ph === 'spotlight') return 'The spotlight draws one person from the room. Maybe you.';
+    if (ph === 'reveal') return s.type === 'quiz' ? 'Right answers cheer. Press Next.' : 'The results are in. Press Next.';
+    if (ph === 'result') return 'That was the room. Press Next.';
+    switch (s.type) {
+      case 'title': return 'There you are, with a "You" above your head. Press Next to start the tour.';
+      case 'text': return 'A normal slide. Each Next reveals one point.';
+      case 'poll': return 'Tap an answer on the phone and watch your character walk over to it.';
+      case 'quiz': return 'Pick the right answer. Fast correct answers win the leaderboard.';
+      case 'scale': return 'Slide to your number and press Send. You will stand above it.';
+      case 'applause': return ph === 'go' ? 'Tap the big button as fast as you can!' : 'Get ready to clap. Next starts the meter.';
+      case 'tug': return ph === 'go' ? 'Pull! Tap as fast as you can.' : 'Pick a side on the phone. Next starts the game.';
+      case 'words': return 'Type up to three words. The common ones grow.';
+      case 'qa': return 'Ask the speaker something or vote a question up.';
+      case 'timer': return ph === 'run' ? 'The clock runs on the big screen. Press Next when you are done.' : 'A countdown for group work. Next starts it.';
+      case 'leaderboard': return 'The quiz winners. Your place is on the phone.';
+      case 'end': return 'That was the tour. Like it? It is free and open source.';
+    }
+    return 'Press Next.';
+  }
+  var lastCoach = '';
   function ui() {
+    var st = room.steps[room.R.cur], s = talk.slides[st.si];
     $('pos').textContent = (room.R.cur + 1) + ' / ' + room.steps.length;
     document.querySelectorAll('#themes button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === room.R.theme); });
+    $('themeSel').value = room.R.theme;
+    var txt = coachText(s, st.phase);
+    if (txt !== lastCoach) {
+      lastCoach = txt; $('coach').textContent = txt; $('kind').textContent = KIND[s.type] || s.type;
+      var c = document.querySelector('.coach'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    }
+    $('cta').hidden = s.type !== 'end';
+    $('next').disabled = room.R.cur >= room.steps.length - 1; $('prev').disabled = room.R.cur === 0;
   }
   fetch('demo/talk.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
     talk = t;
@@ -102,7 +137,7 @@
     }
     if (q.get('theme')) t.theme = q.get('theme');
     room = MeydanCore.createRoom(t, { filter: MeydanFilter });
-    window.MeydanLocal = { room: room, assets: 'demo/assets/' };
+    window.MeydanLocal = { room: room, assets: 'demo/assets/', onMe: function () { ui(); } };
     room.onChange(ui); ui();
     pending.forEach(function (m) { if (m.meydan === 'theme') room.cmd('theme', m.t); }); pending = [];
     document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
@@ -117,10 +152,11 @@
   $('prev').onclick = function () { room.cmd('prev'); };
   $('auto').onclick = function () { autoplay(!auto); };
   $('crowdb').onclick = function () { target = sizes[(sizes.indexOf(target) + 1) % sizes.length]; resize(); };
+  $('themeSel').onchange = function () { room.cmd('theme', this.value); };
   document.querySelectorAll('#themes button').forEach(function (b) { b.onclick = function () { room.cmd('theme', b.dataset.t); }; });
   var sndOn = false;
   $('snd').onclick = function () {
-    sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ Sound on' : '♪ Sound off'; $('snd').classList.toggle('on', sndOn);
+    sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ On' : '♪ Off'; $('snd').classList.toggle('on', sndOn);
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
   // A page that embeds the demo can steer it: { meydan: 'theme', t: 'day' } or { meydan: 'next' }

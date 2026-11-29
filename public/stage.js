@@ -57,7 +57,7 @@
     if (lk !== m.look || p.name !== m.name || m.theme !== theme) {
       m.look = lk; m.name = p.name; m.theme = theme;
       m.el.innerHTML = inner(p); el('span', 'nm', p.name, m.el);
-      m.st = '';
+      m.st = ''; m.you = false;
     }
     return m;
   }
@@ -104,6 +104,7 @@
         m.x = q.x; m.y = q.y; m.s = q.s;
         m.el.style.transform = 'translate(' + (q.x - 24).toFixed(1) + 'px,' + (q.y - 80).toFixed(1) + 'px) scale(' + q.s.toFixed(3) + ')';
         m.el.style.zIndex = q.star ? 900 : Math.round(q.y);
+        m.el.style.setProperty('--inv', Math.min(2.6, 1 / Math.max(0.3, q.s)).toFixed(2));
         m.walkUntil = t + 900;
       }
       var st = q.st || 'idle';
@@ -111,6 +112,8 @@
       if (m.walkUntil > t && !q.star) st = 'walk';
       setState(m, st);
       m.el.classList.toggle('dim', !!q.dim); m.el.classList.toggle('gone', !!q.hidden);
+      var you = link.demo && link.me() === p.id;
+      if (you !== !!m.you) { m.you = you; m.el.classList.toggle('you', you); var tg = m.el.querySelector('.youtag'); if (you && !tg) el('b', 'youtag', T('you'), m.el); if (!you && tg) tg.remove(); }
       m.el.classList.toggle('named', !q.star && !q.noname && (!!q.named || (!many && q.s > 0.55 && !q.r))); m.el.classList.toggle('star', !!q.star);
     });
     mates.forEach(function (m, id) { if (!seen[id]) { m.el.remove(); mates.delete(id); } });

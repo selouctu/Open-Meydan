@@ -2,32 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0a1c">
 <link rel="icon" href="favicon.svg">
-<title>Open Meydan Demo</title>
-<meta name="description" content="Try Open Meydan in your browser: a stage, a phone and a simulated audience.">
+<title>Open Meydan: live demo</title>
+<meta name="description" content="Try Open Meydan in your browser: a stage, your phone and a simulated audience.">
 <link rel="stylesheet" href="shared/themes.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="https://github.com/selouctu/Open-Meydan" target="_blank" rel="noopener"><b>Open Meydan</b><span>demo</span></a>
-  <div class="ctl">
-    <div class="seg" id="themes" role="group" aria-label="Style">
+  <a class="logo" href="https://start.selimucar.de/open-meydan"><b>Open Meydan</b></a>
+  <span class="tag">Live demo</span>
+  <nav><a href="https://start.selimucar.de/open-meydan">About</a><a href="https://github.com/selouctu/Open-Meydan" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+
+<main class="grid">
+  <section class="stagecol">
+    <div class="frame"><iframe id="stage" title="Stage" data-src="stage.html?local"></iframe></div>
+    <div class="coach" aria-live="polite"><span class="kind" id="kind">Start</span><p id="coach">Build your character on the phone.</p><a id="cta" class="ctalink" href="https://github.com/selouctu/Open-Meydan" target="_blank" rel="noopener" hidden>Get the code</a></div>
+  </section>
+
+  <section class="phonecol">
+    <p class="lab"><span class="dot"></span>This is you</p>
+    <div class="phone"><iframe id="phone" title="Your phone" data-src="phone.html?local"></iframe></div>
+  </section>
+
+  <nav class="dock" aria-label="Presenter controls">
+    <div class="nav">
+      <button type="button" id="prev" aria-label="Back">‹</button>
+      <button type="button" id="next" class="pri">Next <span aria-hidden="true">›</span></button>
+      <span id="pos">1 / 1</span>
+    </div>
+    <div class="seg" id="themes" role="group" aria-label="World">
       <button type="button" data-t="pixel">Night</button><button type="button" data-t="day">Day</button><button type="button" data-t="gameboy">Game Boy</button><button type="button" data-t="business">Business</button>
     </div>
-    <button type="button" id="prev" aria-label="Back">‹</button>
-    <span id="pos">1 / 1</span>
-    <button type="button" id="next" class="pri">Next ›</button>
-    <button type="button" id="auto">▶ Autoplay</button>
-    <button type="button" id="snd">♪ Sound off</button>
-    <button type="button" id="crowdb">Audience: 28</button>
-  </div>
-</header>
-<main class="grid">
-  <section class="stagebox"><iframe id="stage" title="Stage" data-src="stage.html?local"></iframe><p class="hint" id="hint">Use the arrow keys or Next. The phone on the right is yours, the other people are simulated.</p></section>
-  <section class="phonebox"><div class="phone"><iframe id="phone" title="Phone" data-src="phone.html?local"></iframe></div><p class="hint">Your phone</p></section>
+    <label class="sel"><span class="vh">World</span><select id="themeSel">
+      <option value="pixel">Night</option><option value="day">Day</option><option value="gameboy">Game Boy</option><option value="business">Business</option>
+    </select></label>
+    <div class="more">
+      <button type="button" id="auto">▶ Autoplay</button>
+      <button type="button" id="snd" aria-label="Sound">♪ Off</button>
+      <button type="button" id="crowdb">28 people</button>
+    </div>
+  </nav>
 </main>
+
 <script src="shared/core.js"></script>
 <script src="shared/filter.js"></script>
 <script src="shared/figur.js"></script>

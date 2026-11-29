@@ -51,6 +51,9 @@
     es.onopen = function () { if (onStatus) onStatus(true); };
     es.onerror = function () { if (onStatus) onStatus(false); };
   };
+  // Demo only: which person on stage is the visitor
+  Link.prototype.setMe = function (id) { if (local) { local.me = id; if (local.onMe) local.onMe(id); } };
+  Link.prototype.me = function () { return local ? local.me : null; };
   // Asset path inside the talk folder
   Link.prototype.asset = function (src) {
     if (!src || /^(https?:|data:|\/)/.test(src)) return src;
