@@ -128,7 +128,7 @@
       else if (c === 'prev') go(R.cur - 1);
       else if (c === 'goto') go(Number(arg) || 0);
       else if (c === 'black') { R.black = !R.black; changed(); }
-      else if (c === 'theme' && ['pixel', 'paper', 'chalk', 'clear'].indexOf(arg) >= 0) { R.theme = arg; changed(); }
+      else if (c === 'theme' && ['pixel', 'day', 'gameboy', 'business'].indexOf(arg) >= 0) { R.theme = arg; changed(); }
       else if (c === 'sound') { R.sound = arg === 1 ? true : arg === 0 ? false : !R.sound; changed(); }
       else if (c === 'draw') { draw(); changed(); }
       else if (c === 'pin') { var d = data(step().si); d.pinned = d.pinned === arg ? null : arg; changed(); }

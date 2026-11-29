@@ -122,7 +122,7 @@
     sndOn = !sndOn; $('snd').textContent = sndOn ? '♪ Sound on' : '♪ Sound off'; $('snd').classList.toggle('on', sndOn);
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
-  // A page that embeds the demo can steer it: { meydan: 'theme', t: 'paper' } or { meydan: 'next' }
+  // A page that embeds the demo can steer it: { meydan: 'theme', t: 'day' } or { meydan: 'next' }
   addEventListener('message', function (e) {
     var m = e.data; if (!m || !room || e.origin !== location.origin) return;
     if (m.meydan === 'theme') room.cmd('theme', m.t);

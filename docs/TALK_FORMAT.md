@@ -22,12 +22,12 @@ TALK=talks/my-talk MEYDAN_KEY=choose-a-secret node server.js
 | `title`   | Name of the talk, also used on the title slide                          |                    |
 | `speaker` | Your name, shown on the title slide                                     |                    |
 | `lang`    | Interface language for stage and phones: `en` or `de`                   | `en`               |
-| `theme`   | Starting style: `pixel`, `paper`, `chalk` or `clear`                     | `pixel`            |
+| `theme`   | Starting world: `pixel` (night), `day`, `gameboy` or `business`         | `pixel`            |
 | `sound`   | Stage sounds on or off at the start                                      | `true`             |
 | `joinUrl` | Address shown on the stage and in the QR code                            | the server address |
 | `slides`  | List of slides, see below                                               |                    |
 
-You can switch style and sound live from the remote.
+You can switch the world and the sound live from the remote.
 
 ## Fields every slide understands
 

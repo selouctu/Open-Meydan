@@ -15,7 +15,7 @@
     de: { h: 'Haut', f: 'Frisur', c: 'Haarfarbe', k: 'Oberteil', x: 'Extra', s: 'Schuhe', b: 'Bart', e: 'Extrafarbe', colour: 'Farbe' }
   };
   function avatar(box, look, name) {
-    box.innerHTML = theme === 'pixel' ? '<div class="fg" data-state="idle">' + Figur.svg(look) + '</div>' : '<div class="avw">' + Avatar.render(look, theme, name) + '</div>';
+    box.innerHTML = '<div class="fg" data-state="idle">' + Figur.svg(look) + '</div>';
   }
   function save() { if (!demo) store('me', me); store('mine.' + key, mine); }
 
@@ -26,11 +26,11 @@
     $('n-l').textContent = T('name'); $('name').placeholder = T('nameHint'); $('go').textContent = T('enter'); $('priv').textContent = T('privacy');
     $('name').value = me.name || '';
     var L = LABEL[talk.lang] || LABEL.en, box = $('opts'); box.innerHTML = '';
-    var keys = theme === 'clear' ? ['k'] : ['f', 'c', 'h', 'k', 'x', 's', 'b', 'e'];
+    var keys = ['f', 'c', 'h', 'k', 'x', 's', 'b', 'e'];
     keys.forEach(function (k) {
       var n = Figur.O[Figur.KEYS[k]].length, row = el('div', 'opt', null, box), prev = el('button', null, '‹', row);
       var lab = el('span', null, '', row), next = el('button', null, '›', row);
-      function show() { lab.textContent = (theme === 'clear' ? L.colour : L[k]) + ' ' + ((me.look[k] || 0) + 1) + '/' + n; avatar($('pv'), me.look, $('name').value || '?'); }
+      function show() { lab.textContent = L[k] + ' ' + ((me.look[k] || 0) + 1) + '/' + n; avatar($('pv'), me.look, $('name').value || '?'); }
       prev.type = next.type = 'button'; prev.setAttribute('aria-label', L[k] + ' -'); next.setAttribute('aria-label', L[k] + ' +');
       prev.onclick = function () { me.look[k] = ((me.look[k] || 0) - 1 + n) % n; show(); };
       next.onclick = function () { me.look[k] = ((me.look[k] || 0) + 1) % n; show(); };
@@ -39,7 +39,6 @@
     avatar($('pv'), me.look, me.name || '?');
   }
   $('rnd').onclick = function () { me.look = Figur.random(); builder(); };
-  $('name').addEventListener('input', function () { if (theme === 'clear') avatar($('pv'), me.look, $('name').value || '?'); });
   $('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
   $('go').onclick = function () {
     var n = $('name').value.trim(), err = $('err');

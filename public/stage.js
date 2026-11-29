@@ -40,7 +40,7 @@
   // ---------- crowd ----------
   var mates = new Map(), lastTaps = {}, cheerUntil = {};
   function inner(p) {
-    return theme === 'pixel' ? '<div class="fg" data-state="idle">' + Figur.svg(p.look) + '</div>' : '<div class="avw">' + Avatar.render(p.look, theme, p.name) + '</div>';
+    return '<div class="fg" data-state="idle">' + Figur.svg(p.look) + '</div>';
   }
   function mate(p) {
     var m = mates.get(p.id);
@@ -191,7 +191,8 @@
       },
       phase: function (ph, s) {
         var rev = ph !== 'open'; slideBox.classList.toggle('reveal', rev);
-        if (s.type === 'quiz') this.cards.forEach(function (c, k) { c.el.classList.toggle('right', k === s.correct); c.el.classList.toggle('wrong', k !== s.correct); });
+        var self = this;
+        if (s.type === 'quiz') this.cards.forEach(function (c, k) { c.el.classList.toggle('right', k === s.correct); c.el.classList.toggle('wrong', k !== s.correct); self.cols[k].classList.toggle('right', k === s.correct); });
       },
       live: function (st, s) {
         var t = st.live.tally || [], tot = t.reduce(function (a, b) { return a + b; }, 0), self = this;
@@ -504,7 +505,7 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); cmd('prev'); }
     else if (k === 'b' || k === 'B' || k === '.') cmd('black');
     else if (k === 'd' || k === 'D') cmd('draw');
-    else if (k === 't' || k === 'T') { var L = ['pixel', 'paper', 'chalk', 'clear']; cmd('theme', L[(L.indexOf(theme) + 1) % 4]); }
+    else if (k === 't' || k === 'T') { var L = ['pixel', 'day', 'gameboy', 'business']; cmd('theme', L[(L.indexOf(theme) + 1) % 4]); }
     else if (k === 's' || k === 'S') sound(!MeydanSfx.on);
     else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); }
   });

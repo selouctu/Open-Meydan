@@ -8,7 +8,7 @@ characters walk under their answer. The bar chart is made of people.
 
 [**Try the demo in your browser**](https://start.selimucar.de/open-meydan/demo/) (no install, simulated audience)
 
-![Poll in the pixel style](docs/img/poll-pixel.jpg)
+![Poll in the night world](docs/img/poll-night.jpg)
 
 > A *meydan* is the open square in the middle of town. You find one in Turkish, Arabic, Persian and Balkan cities.
 > It is where people meet, argue, trade and celebrate. This tool turns your audience into one.
@@ -30,16 +30,16 @@ characters walk under their answer. The bar chart is made of people.
 | **Timer** | Big countdown for group work |
 | **Leaderboard** | Podium for the quiz winners |
 
-**Four styles**, switchable live from the remote
+**Four pixel worlds**, switchable live from the remote
 
-| Pixel | Paper |
+| Night | Day |
 |---|---|
-| ![Pixel](docs/img/leaderboard-pixel.jpg) | ![Paper](docs/img/applause-paper.jpg) |
-| **Chalk** | **Clear** (for serious rooms) |
-| ![Chalk](docs/img/tug-chalk.jpg) | ![Clear](docs/img/words-clear.jpg) |
+| ![Night](docs/img/leaderboard-night.jpg) | ![Day](docs/img/tug-day.jpg) |
+| **Game Boy** | **Business** |
+| ![Game Boy](docs/img/scale-gameboy.jpg) | ![Business](docs/img/quiz-business.jpg) |
 
-Each style changes fonts, colours, the characters and even the sounds.
-Clear replaces the characters with calm initials, for boardrooms and conferences.
+The crowd is always the same pixel characters. The world around them changes: a starry night for evening events,
+a bright sky for daylight rooms, four shades of green for the nostalgic, and calm navy with clean type for boardrooms.
 
 **A remote on your phone** with your speaker notes, next and back, live results, the spotlight draw and pinning questions.
 
@@ -91,7 +91,7 @@ A talk is one JSON file. Copy `talks/demo`, change the slides, start the server 
   "title": "Make the room talk back",
   "speaker": "Your name",
   "lang": "en",
-  "theme": "paper",
+  "theme": "day",
   "slides": [
     { "type": "title", "title": "Make the room talk back" },
     { "type": "poll", "question": "Where are you from?", "options": ["North", "South", "East", "West"] },
@@ -110,7 +110,7 @@ All slide types and fields: [docs/TALK_FORMAT.md](docs/TALK_FORMAT.md). The inte
 | Right, Space, Page Down | Next (needs `#k=your-key` in the stage address) |
 | Left, Page Up | Back |
 | B | Black screen |
-| T | Next style |
+| T | Next world |
 | D | Spotlight draw |
 | S | Sound on this screen |
 | F | Fullscreen |
