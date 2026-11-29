@@ -30,16 +30,16 @@ characters walk under their answer. The bar chart is made of people.
 | **Timer** | Big countdown for group work |
 | **Leaderboard** | Podium for the quiz winners |
 
-**Six worlds**, switchable live from the remote
+**Five worlds**, switchable live from the remote
 
 | Night | Meydan | Game Boy |
 |---|---|---|
 | ![Night](docs/img/poll-night.jpg) | ![Meydan](docs/img/tug-meydan.jpg) | ![Game Boy](docs/img/scale-gameboy.jpg) |
-| **Classic** | **Red Dot** | **Business** |
-| ![Classic](docs/img/quiz-classic.jpg) | ![Red Dot](docs/img/poll-reddot.jpg) | ![Business](docs/img/quiz-business.jpg) |
+| **Classic** | **Business** | |
+| ![Classic](docs/img/quiz-classic.jpg) | ![Business](docs/img/quiz-business.jpg) | |
 
 The crowd is always the same pixel characters. The world around them changes: a starry night, the square at dusk,
-four shades of green, white slides like a classic deck, a black stage with one red circle, and calm navy for boardrooms.
+four shades of green, white slides like a classic deck, and calm navy for boardrooms.
 Everything people have to read is set in a plain, clear font.
 
 **A remote on your phone** with your speaker notes, next and back, live results, the spotlight draw and pinning questions.

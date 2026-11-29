@@ -22,7 +22,7 @@ TALK=talks/my-talk MEYDAN_KEY=choose-a-secret node server.js
 | `title`   | Name of the talk, also used on the title slide                          |                    |
 | `speaker` | Your name, shown on the title slide                                     |                    |
 | `lang`    | Interface language for stage and phones: `en`, `de` or `tr`            | `en`               |
-| `theme`   | Starting world: `pixel` (night), `meydan`, `gameboy`, `classic`, `reddot` or `business` | `pixel` |
+| `theme`   | Starting world: `pixel` (night), `meydan`, `gameboy`, `classic` or `business` | `pixel` |
 | `sound`   | Stage sounds on or off at the start                                      | `true`             |
 | `joinUrl` | Address shown on the stage and in the QR code                            | the server address |
 | `slides`  | List of slides, see below                                               |                    |

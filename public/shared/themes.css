@@ -10,7 +10,7 @@
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Mono;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 
-/* Six worlds, one pixel crowd. Pixel font only for big headings, everything you have to read is in a plain font. */
+/* Five worlds, one pixel crowd. Pixel font only for big headings, everything you have to read is in a plain font. */
 [data-theme=pixel]{
   --bg:#1b1035;--bg2:#2a1a52;--card:#2f1f5c;--ink:#ffffff;--muted:#b9aee0;--line:#ffffff;
   --accent:#f9c623;--accent2:#ff5fa2;--ok:#4be08a;--bad:#6b5b95;--on-accent:#1b1035;
@@ -33,14 +33,6 @@
   --c0:#4472c4;--c1:#ed7d31;--c2:#7f7f7f;--c3:#bf8f00;--c4:#5b9bd5;--c5:#70ad47;
   --font:Inter,system-ui,sans-serif;--head:Inter,system-ui,sans-serif;--mono:Inter,system-ui,sans-serif;--num:Inter,system-ui,sans-serif;
   --radius:2px;--bw:1px;--shadow:0 1px 3px rgba(0,0,0,.12);--head-w:600;--track:-.01em;
-  --tsh:none;--tsh2:none;--tshs:none;--bsh:none;
-}
-[data-theme=reddot]{
-  --bg:#000000;--bg2:#1a1a1a;--card:#121212;--ink:#ffffff;--muted:#a6a6a6;--line:#333333;
-  --accent:#e62b1e;--accent2:#ff6a5c;--ok:#2fbf71;--bad:#2a2a2a;--on-accent:#ffffff;
-  --c0:#e62b1e;--c1:#e6e6e6;--c2:#8c8c8c;--c3:#ff8a80;--c4:#b3160c;--c5:#c9c9c9;
-  --font:Inter,system-ui,sans-serif;--head:Inter,system-ui,sans-serif;--mono:Inter,system-ui,sans-serif;--num:Inter,system-ui,sans-serif;
-  --radius:4px;--bw:1px;--shadow:none;--head-w:700;--track:-.035em;
   --tsh:none;--tsh2:none;--tshs:none;--bsh:none;
 }
 [data-theme=meydan]{
