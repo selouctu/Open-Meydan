@@ -1,0 +1,52 @@
+/* 8-bit character: poses via data-state, movement in whole pixels */
+.fg svg{width:100%;height:100%;overflow:visible;display:block;image-rendering:pixelated}
+.fg .lg-a,.fg .lg-b,.fg .al-u,.fg .ar-u,.fg .ar-w,.fg .ar-h{display:none}
+.fg .eyes{animation:fg-blink 4.6s steps(1) infinite;animation-delay:var(--d,0s)}
+.fg .badge{transition:opacity .3s}
+.fg[data-b*="P"] .b1{fill:#80cbc4;opacity:1}
+.fg[data-b*="N"] .b2{fill:#f48fb1;opacity:1}
+.fg[data-b*="M"] .b3{fill:#b39ddb;opacity:1}
+@keyframes fg-blink{0%,94%{opacity:1}95%,98%{opacity:0}99%,100%{opacity:1}}
+@keyframes fg-breathe{0%,60%{transform:none}61%,100%{transform:translateY(1px)}}
+@keyframes fg-bob{0%,49%{transform:none}50%,100%{transform:translateY(-1px)}}
+@keyframes fg-on{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fg-off{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes fg-hop{0%,40%{transform:none}41%,70%{transform:translateY(-3px)}71%,100%{transform:translateY(-1px)}}
+@keyframes fg-dot{0%,49%{opacity:.2}50%,100%{opacity:1}}
+.fg[data-state=idle] .all,.fg[data-state=think] .all{animation:fg-breathe 2.4s steps(1) infinite;animation-delay:var(--d,0s)}
+/* Walk: two frames alternating */
+.fg[data-state=walk] .all{animation:fg-bob .36s steps(1) infinite}
+.fg[data-state=walk] .lg-s{display:none}
+.fg[data-state=walk] .lg-a{display:inline;animation:fg-on .36s steps(1) infinite}
+.fg[data-state=walk] .lg-b{display:inline;animation:fg-off .36s steps(1) infinite}
+/* Cheer */
+.fg[data-state=cheer] .al-d,.fg[data-state=cheer] .ar-d{display:none}
+.fg[data-state=cheer] .al-u,.fg[data-state=cheer] .ar-u{display:inline}
+.fg[data-state=cheer] .all{animation:fg-hop .6s steps(1) infinite;animation-delay:var(--d,0s)}
+.fg[data-state=cheer] .m-smile{opacity:0}.fg[data-state=cheer] .m-o{opacity:1}
+/* Wave */
+.fg[data-state=wave] .ar-d{display:none}
+.fg[data-state=wave] .ar-u{display:inline;animation:fg-on .5s steps(1) infinite}
+.fg[data-state=wave] .ar-w{display:inline;animation:fg-off .5s steps(1) infinite}
+/* Think */
+.fg[data-state=think] .ar-d{display:none}
+.fg[data-state=think] .ar-h{display:inline}
+.fg[data-state=think] .dots3{opacity:1}
+.fg[data-state=think] .dots3 rect{animation:fg-dot 1.2s steps(1) infinite}
+.fg[data-state=think] .dots3 rect:nth-child(2){animation-delay:.3s}
+.fg[data-state=think] .dots3 rect:nth-child(3){animation-delay:.6s}
+/* Missed */
+.fg[data-state=sad] .m-smile{opacity:0}.fg[data-state=sad] .m-o{opacity:1}
+@media (prefers-reduced-motion:reduce){.fg *{animation:none!important}}
+
+/* Rewards above the character */
+.rw{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:3;width:160%}
+.rw span{display:flex;gap:4%;justify-content:center;width:100%}
+.rw i{display:block;width:16%;max-width:22px;aspect-ratio:1}
+.rw i svg,.rw b svg{display:block;width:100%;height:100%}
+.rw b{display:block;width:34%;max-width:44px;aspect-ratio:5/4}
+[data-lv="3"] .fg svg,[data-lv="4"] .fg svg,.fg[data-lv="3"] svg,.fg[data-lv="4"] svg{filter:drop-shadow(0 0 4px #f9c623) drop-shadow(0 0 1px #f9c623)}
+[data-lv="5"] .fg svg,[data-lv="6"] .fg svg,.fg[data-lv="5"] svg,.fg[data-lv="6"] svg{animation:rw-rainbow 2.4s steps(8) infinite}
+@keyframes rw-rainbow{0%,100%{filter:drop-shadow(0 0 3px #f9c623) drop-shadow(0 0 1px #f9c623)}50%{filter:drop-shadow(0 0 9px #f9c623) drop-shadow(0 0 2px #fff3b0)}}
+.lvup .rw{animation:rw-up .9s steps(5)}
+@keyframes rw-up{0%{transform:translateX(-50%) scale(2.2);opacity:0}50%{transform:translateX(-50%) scale(.8);opacity:1}100%{transform:translateX(-50%) scale(1)}}

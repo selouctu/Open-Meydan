@@ -1,0 +1,12 @@
+services:
+  meydan:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      MEYDAN_KEY: change-me-to-something-long
+      TALK: talks/demo
+      # MAX_PEOPLE: 500
+    volumes:
+      - ./talks:/app/talks:ro
+    restart: unless-stopped

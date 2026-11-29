@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>Open Meydan Demo</title>
+<meta name="description" content="Try Open Meydan in your browser: a stage, a phone and a simulated audience.">
+<link rel="stylesheet" href="shared/themes.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="https://github.com/selouctu/open-meydan" target="_blank" rel="noopener"><b>Open Meydan</b><span>demo</span></a>
+  <div class="ctl">
+    <div class="seg" id="themes" role="group" aria-label="Style">
+      <button type="button" data-t="pixel">Pixel</button><button type="button" data-t="paper">Paper</button><button type="button" data-t="chalk">Chalk</button><button type="button" data-t="clear">Clear</button>
+    </div>
+    <button type="button" id="prev" aria-label="Back">‹</button>
+    <span id="pos">1 / 1</span>
+    <button type="button" id="next" class="pri">Next ›</button>
+    <button type="button" id="auto">▶ Autoplay</button>
+    <button type="button" id="snd">♪ Sound off</button>
+    <button type="button" id="crowdb">Audience: 28</button>
+  </div>
+</header>
+<main class="grid">
+  <section class="stagebox"><iframe id="stage" title="Stage" data-src="stage.html?local"></iframe><p class="hint" id="hint">Use the arrow keys or Next. The phone on the right is yours, the other people are simulated.</p></section>
+  <section class="phonebox"><div class="phone"><iframe id="phone" title="Phone" data-src="phone.html?local"></iframe></div><p class="hint">Your phone</p></section>
+</main>
+<script src="shared/core.js"></script>
+<script src="shared/filter.js"></script>
+<script src="shared/figur.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

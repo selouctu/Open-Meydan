@@ -1,0 +1,15 @@
+{
+  "name": "open-meydan",
+  "version": "1.0.0",
+  "description": "Make the room talk back. Live polls, quizzes, applause meter, tug of war, word clouds and questions, where every person in the audience walks onto the stage as their own character.",
+  "license": "MIT",
+  "author": "Selim Uçar",
+  "repository": { "type": "git", "url": "https://github.com/selouctu/open-meydan.git" },
+  "keywords": ["presentation", "audience", "interactive", "live-poll", "quiz", "talk", "speaker", "pixel-art", "self-hosted"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node tools/export-demo.js",
+    "test": "node tools/test.js"
+  }
+}

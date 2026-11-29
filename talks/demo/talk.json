@@ -1,0 +1,112 @@
+{
+  "title": "Make the room talk back",
+  "speaker": "Your name here",
+  "lang": "en",
+  "theme": "pixel",
+  "sound": true,
+  "joinUrl": "",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Open Meydan demo",
+      "title": "Make the room talk back",
+      "subtitle": "A three minute tour. Join on the phone and watch yourself walk onto the stage.",
+      "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+    },
+    {
+      "type": "text",
+      "eyebrow": "The idea",
+      "title": "A meydan is the open square in the middle of town",
+      "points": [
+        "Turkish, Arabic, Persian, Balkan cities: everyone has one",
+        "It is where people meet, argue, trade and celebrate",
+        "Open Meydan turns your audience into one"
+      ],
+      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+    },
+    {
+      "type": "poll",
+      "eyebrow": "Poll",
+      "question": "Where are you watching from?",
+      "options": ["Office", "Home", "On the move", "Somewhere surprising"],
+      "spotlight": true,
+      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+    },
+    {
+      "type": "scale",
+      "eyebrow": "Scale",
+      "question": "How much energy do you have right now?",
+      "min": 0,
+      "max": 10,
+      "labels": ["Need coffee", "Ready to run"],
+      "notes": "Everyone stands above their number. The reveal drops the average."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Quiz",
+      "question": "How many people can join one room?",
+      "options": ["50 on the free plan", "500 by default, more if you like", "5,000, but only with a licence"],
+      "correct": 1,
+      "explain": "There are no plans and no licence fees. It is open source. One setting, MAX_PEOPLE, sets the limit.",
+      "spotlight": true,
+      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+    },
+    {
+      "type": "applause",
+      "eyebrow": "Applause meter",
+      "title": "Give it up for the person next to you",
+      "seconds": 10,
+      "notes": "First click: get ready. Second click: ten seconds of tapping. Third click: the result."
+    },
+    {
+      "type": "tug",
+      "eyebrow": "Tug of war",
+      "question": "What makes a talk stick?",
+      "teams": ["Slides", "Stories"],
+      "seconds": 15,
+      "notes": "People pick a side first. Then both teams tap to pull the rope."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Word cloud",
+      "question": "Describe your perfect talk in one word",
+      "max": 3,
+      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Questions",
+      "title": "Ask me anything",
+      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Timer",
+      "title": "Turn to your neighbour: one idea you will steal",
+      "seconds": 30,
+      "notes": "Big countdown for group work. The last five seconds tick."
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Last quiz",
+      "question": "What does meydan mean?",
+      "options": ["A kind of coffee", "A public square", "A drum"],
+      "correct": 1,
+      "explain": "Meydan, maidan, midan: the open square where a city comes together.",
+      "notes": "Second quiz, so the leaderboard gets exciting."
+    },
+    {
+      "type": "leaderboard",
+      "title": "Who knew the most?",
+      "notes": "Top three stand on the podium."
+    },
+    {
+      "type": "end",
+      "eyebrow": "Open source, MIT licence",
+      "title": "Now make it yours",
+      "subtitle": "One JSON file for your talk, one command to run it. Four styles, ten interactions.",
+      "link": "https://github.com/selouctu/open-meydan",
+      "notes": "Thank you."
+    }
+  ]
+}

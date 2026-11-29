@@ -1,0 +1,54 @@
+/* Fonts (all SIL Open Font License, see /fonts) */
+@font-face{font-family:Pixelify;src:url(../fonts/pixelify-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Pixelify;src:url(../fonts/pixelify-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Pixelify;src:url(../fonts/pixelify-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(../fonts/space-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Grotesk;src:url(../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Grotesk;src:url(../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url(../fonts/caveat-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Caveat;src:url(../fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+
+/* Four styles. Every screen reads the same variables. */
+[data-theme=pixel]{
+  --bg:#1b1035;--bg2:#2a1a52;--card:#2f1f5c;--ink:#ffffff;--muted:#b9aee0;--line:#ffffff;
+  --accent:#f9c623;--accent2:#ff5fa2;--ok:#4be08a;--bad:#6b5b95;--on-accent:#1b1035;
+  --c0:#f9c623;--c1:#ff5fa2;--c2:#4fc3f7;--c3:#4be08a;--c4:#ff8a3d;--c5:#b388ff;
+  --font:Pixelify,Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
+  --radius:0px;--bw:4px;--shadow:6px 6px 0 #000;--head-w:700;--track:0;--case:none;
+}
+[data-theme=paper]{
+  --bg:#f5efe3;--bg2:#ece3d2;--card:#fffdf8;--ink:#1f1b16;--muted:#6f665a;--line:#1f1b16;
+  --accent:#ff6b4a;--accent2:#2f6fed;--ok:#1f9d6b;--bad:#cfc6b6;--on-accent:#ffffff;
+  --c0:#ff6b4a;--c1:#2f6fed;--c2:#f2b705;--c3:#1f9d6b;--c4:#9b5de5;--c5:#ef476f;
+  --font:Grotesk,system-ui,sans-serif;--head:Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
+  --radius:18px;--bw:0px;--shadow:0 10px 0 rgba(31,27,22,.08),0 18px 40px rgba(31,27,22,.12);--head-w:700;--track:-.02em;--case:none;
+}
+[data-theme=chalk]{
+  --bg:#22312b;--bg2:#2b3d35;--card:rgba(255,255,255,.04);--ink:#f4f1e8;--muted:#b8c2b9;--line:#f4f1e8;
+  --accent:#f9e79f;--accent2:#9fd3f9;--ok:#b6f2a6;--bad:#7d8a82;--on-accent:#22312b;
+  --c0:#f9e79f;--c1:#f7a9a8;--c2:#9fd3f9;--c3:#b6f2a6;--c4:#ffc98b;--c5:#d7b8f3;
+  --font:Caveat,'Comic Sans MS',cursive;--head:Caveat,'Comic Sans MS',cursive;--mono:Caveat,cursive;
+  --radius:10px;--bw:3px;--shadow:none;--head-w:700;--track:0;--case:none;
+}
+[data-theme=clear]{
+  --bg:#f7f8fa;--bg2:#eef1f5;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;
+  --accent:#1e40af;--accent2:#0f766e;--ok:#15803d;--bad:#cbd5e1;--on-accent:#ffffff;
+  --c0:#1e40af;--c1:#0f766e;--c2:#b45309;--c3:#6d28d9;--c4:#be123c;--c5:#475569;
+  --font:Inter,system-ui,sans-serif;--head:Inter,system-ui,sans-serif;--mono:Inter,system-ui,sans-serif;
+  --radius:6px;--bw:1px;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);--head-w:600;--track:-.025em;--case:none;
+}
+
+/* Avatar animations for the drawn styles (pixel uses figur.css) */
+.av{width:100%;height:100%;display:block;overflow:visible}
+.av-chalk{filter:url(#chalky)}
+@keyframes av-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+@keyframes av-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16%)}}
+@keyframes av-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.walk .av-paper,.walk .av-chalk,.walk .av-clear{animation:av-bob .32s ease-in-out infinite}
+.cheer .av-paper,.cheer .av-chalk,.cheer .av-clear{animation:av-hop .6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.think .av-paper,.think .av-chalk{animation:av-sway 2.6s ease-in-out infinite;transform-origin:50% 100%;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){.av,.fg *{animation:none!important}}

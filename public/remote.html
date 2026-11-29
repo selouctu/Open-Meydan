@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="clear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<title>Open Meydan Remote</title>
+<link rel="stylesheet" href="shared/themes.css">
+<link rel="stylesheet" href="remote.css">
+</head>
+<body>
+<div id="lock" hidden>
+  <h1>Remote</h1>
+  <p>Enter the presenter key from the server log.</p>
+  <input id="key" type="password" autocomplete="off">
+  <button type="button" id="unlock">Open</button>
+</div>
+<main id="rc" hidden>
+  <header><b id="pos"></b><span id="clock">0:00</span><span id="people"></span></header>
+  <section class="now">
+    <div class="kind" id="kind"></div>
+    <h1 id="title"></h1>
+    <div id="live"></div>
+  </section>
+  <section class="notes" id="notes"></section>
+  <section id="extra"></section>
+  <nav class="big"><button type="button" id="prev">‹ Back</button><button type="button" id="next">Next ›</button></nav>
+  <details><summary>Steps</summary><ol id="steps"></ol></details>
+  <details><summary>Style and sound</summary>
+    <div class="row" id="themes"></div>
+    <div class="row"><button type="button" id="sound"></button><button type="button" id="black">Black screen</button></div>
+  </details>
+  <details><summary>People</summary><div id="plist"></div></details>
+  <details><summary>Danger zone</summary><button type="button" class="danger" id="reset">Reset room (everyone and all answers)</button></details>
+</main>
+<script src="shared/link.js"></script>
+<script src="remote.js"></script>
+</body>
+</html>
