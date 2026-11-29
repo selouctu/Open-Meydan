@@ -32,14 +32,15 @@ characters walk under their answer. The bar chart is made of people.
 
 **Four pixel worlds**, switchable live from the remote
 
-| Night | Day |
+| Meydan | Night |
 |---|---|
-| ![Night](docs/img/leaderboard-night.jpg) | ![Day](docs/img/tug-day.jpg) |
-| **Game Boy** | **Business** |
-| ![Game Boy](docs/img/scale-gameboy.jpg) | ![Business](docs/img/quiz-business.jpg) |
+| ![Meydan](docs/img/leaderboard-meydan.jpg) | ![Night](docs/img/poll-night.jpg) |
+| **Day** | **Business** |
+| ![Day](docs/img/scale-day.jpg) | ![Business](docs/img/quiz-business.jpg) |
 
-The crowd is always the same pixel characters. The world around them changes: a starry night for evening events,
-a bright sky for daylight rooms, four shades of green for the nostalgic, and calm navy with clean type for boardrooms.
+The crowd is always the same pixel characters. The world around them changes: a starry night, the square at dusk with
+lanterns and blue tiles, a bright sky for daylight rooms, and calm navy for boardrooms. Only big headings use the pixel
+font. Everything people have to read is set in a plain, clear font.
 
 **A remote on your phone** with your speaker notes, next and back, live results, the spotlight draw and pinning questions.
 

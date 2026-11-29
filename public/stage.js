@@ -508,7 +508,7 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); cmd('prev'); }
     else if (k === 'b' || k === 'B' || k === '.') cmd('black');
     else if (k === 'd' || k === 'D') cmd('draw');
-    else if (k === 't' || k === 'T') { var L = ['pixel', 'day', 'gameboy', 'business']; cmd('theme', L[(L.indexOf(theme) + 1) % 4]); }
+    else if (k === 't' || k === 'T') { var L = ['pixel', 'meydan', 'day', 'business']; cmd('theme', L[(L.indexOf(theme) + 1) % 4]); }
     else if (k === 's' || k === 'S') sound(!MeydanSfx.on);
     else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () { }); }
   });

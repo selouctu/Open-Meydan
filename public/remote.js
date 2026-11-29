@@ -36,7 +36,7 @@
     var ol = $('steps'); ol.innerHTML = '';
     steps.forEach(function (s, i) { var li = el('li', null, s.label, ol); li.onclick = function () { cmd('goto', i); }; });
     var th = $('themes'); th.innerHTML = '';
-    [['pixel', 'Night'], ['day', 'Day'], ['gameboy', 'Game Boy'], ['business', 'Business']].forEach(function (x) {
+    [['pixel', 'Night'], ['meydan', 'Meydan'], ['day', 'Day'], ['business', 'Business']].forEach(function (x) {
       var b = el('button', null, x[1], th); b.type = 'button'; b.dataset.t = x[0]; b.onclick = function () { cmd('theme', x[0]); };
     });
   }

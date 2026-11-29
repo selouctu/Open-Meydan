@@ -74,6 +74,41 @@
     if (ph === 'result') return 4500;
     return 5000;
   }
+  // Feature player: show one interaction on a loop, e.g. for the cards on a project page
+  var featT = null, paused = false;
+  function clearSlide(si) {
+    room.R.people.forEach(function (p) { delete p.answers[si]; delete p.at[si]; });
+    delete room.R.data[si]; delete room.R.openedAt[si];
+    if (talk.slides[si].type === 'qa') asked = {};
+  }
+  function quickAnswers(si) {
+    var s = talk.slides[si];
+    bots.forEach(function (b, i) {
+      var v = s.type === 'quiz' ? (Math.random() < 0.62 ? s.correct : rnd(s.options.length)) : s.type === 'scale' ? 3 + rnd(6) : rnd(s.options.length);
+      room.answer(b.id, si, v); var p = room.person(b.id); if (p) p.at[si] = 800 + Math.random() * 9000;
+    });
+  }
+  function stepsOf(si) { return room.steps.filter(function (x) { return x.si === si; }); }
+  function feature(type) {
+    clearTimeout(featT); autoplay(false);
+    var spot = type === 'spotlight', si = -1;
+    talk.slides.some(function (s, k) { if (spot ? s.spotlight && s.type === 'poll' : s.type === type) { si = k; return true; } return false; });
+    if (si < 0) return;
+    if (type === 'leaderboard') {
+      talk.slides.forEach(function (s, k) { if (s.type === 'quiz') { clearSlide(k); room.cmd('goto', stepsOf(k)[0].i); quickAnswers(k); } });
+      room.cmd('goto', stepsOf(si)[0].i); featT = setTimeout(function () { feature(type); }, 9000); return;
+    }
+    clearSlide(si);
+    var list = stepsOf(si);
+    if (spot) { room.cmd('goto', list[0].i); quickAnswers(si); list = list.filter(function (x) { return x.phase !== 'open'; }); }
+    var k = 0;
+    (function play() {
+      if (paused) { featT = setTimeout(play, 500); return; }
+      if (k >= list.length) { featT = setTimeout(function () { feature(type); }, 3500); return; }
+      room.cmd('goto', list[k].i); k++;
+      featT = setTimeout(play, Math.min(dwell(), 9000));
+    })();
+  }
   function autoplay(on) {
     clearTimeout(auto); auto = null; $('auto').classList.toggle('on', on); $('auto').textContent = on ? '❚❚ Pause' : '▶ Autoplay';
     if (!on) return;
@@ -83,7 +118,7 @@
           if (!document.body.classList.contains('embed')) { autoplay(false); return; }
           room.cmd('reset'); bots = []; resize(); asked = {};
         }
-        room.cmd('next'); next();
+        if (!paused) room.cmd('next'); next();
       }, dwell());
     })();
   }
@@ -139,13 +174,14 @@
     room = MeydanCore.createRoom(t, { filter: MeydanFilter });
     window.MeydanLocal = { room: room, assets: 'demo/assets/', onMe: function () { ui(); } };
     room.onChange(ui); ui();
-    pending.forEach(function (m) { if (m.meydan === 'theme') room.cmd('theme', m.t); }); pending = [];
+    setTimeout(function () { pending.forEach(handle); pending = []; }, 1300);
     document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
     if (q.get('crowd')) target = Math.max(0, Math.min(300, Number(q.get('crowd')) || 0));
     setTimeout(resize, 900);
-    setInterval(tick, 350);
+    setInterval(function () { if (!paused) tick(); }, 350);
     if (q.get('step')) room.cmd('goto', Number(q.get('step')));
     if (q.get('auto') === '1') autoplay(true);
+    if (q.get('feature')) setTimeout(function () { feature(q.get('feature')); }, 1200);
   });
 
   $('next').onclick = function () { room.cmd('next'); };
@@ -160,13 +196,19 @@
     $('stage').contentWindow.postMessage({ meydan: 'sound', on: sndOn }, location.origin);
   };
   // A page that embeds the demo can steer it: { meydan: 'theme', t: 'day' } or { meydan: 'next' }
-  addEventListener('message', function (e) {
-    var m = e.data; if (!m || e.origin !== location.origin) return;
-    if (!room) { pending.push(m); return; }
+  function handle(m) {
     if (m.meydan === 'theme') room.cmd('theme', m.t);
     if (m.meydan === 'next') room.cmd('next');
     if (m.meydan === 'goto') room.cmd('goto', Number(m.n) || 0);
+    if (m.meydan === 'feature') feature(String(m.type || ''));
+    if (m.meydan === 'pause') paused = !!m.on;
+  }
+  addEventListener('message', function (e) {
+    var m = e.data; if (!m || e.origin !== location.origin) return;
+    if (!room) { pending.push(m); return; }
+    handle(m);
   });
+
   addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); room.cmd('next'); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); room.cmd('prev'); }

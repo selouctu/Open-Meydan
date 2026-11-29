@@ -49,7 +49,7 @@ html:not([data-theme=business]) .choice{border-width:3px}
 .choice .pc{margin-left:auto;font-family:var(--mono);position:relative}
 .choice span{position:relative}
 .choice.right{outline:4px solid var(--ok)}
-.choice.wrong{opacity:.55}
+.choice.wrong{opacity:.7}
 .note{margin-top:14px;text-align:center;color:var(--muted)}
 .note.good{color:var(--ok);font-weight:700;font-size:22px}
 .scale-v{text-align:center;font-family:var(--head);font-size:72px;font-weight:700;color:var(--accent);line-height:1;margin:10px 0}
@@ -78,6 +78,5 @@ textarea{min-height:90px;resize:vertical}
 .you{animation:you 1s ease-in-out infinite alternate}
 @keyframes you{to{transform:scale(1.06)}}
 [data-theme=day] body{background:linear-gradient(180deg,#6cc4ff,#d8f2ff)}
-[data-theme=gameboy] body{background:#9bbc0f}
+[data-theme=meydan] body{background:linear-gradient(180deg,#121433,#2a2350 70%,#4a2a4c)}
 [data-theme=business] body{background:radial-gradient(ellipse at 70% -10%,#1c3466,#0b1730 60%)}
-[data-theme=gameboy] .choice .k,[data-theme=gameboy] .teams button{color:#9bbc0f}

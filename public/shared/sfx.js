@@ -1,9 +1,9 @@
 /* Tiny synth for stage sounds. No audio files: every sound is generated.
-   The world changes the timbre: night and Game Boy = 8-bit square, day = brighter pulse, business = quiet sine. */
+   The world changes the timbre: night and day = 8-bit square, meydan = softer triangle, business = quiet sine. */
 (function (g) {
   'use strict';
   var ac = null, out = null, wave = 'square', gain = 1, on = false;
-  var WAVE = { pixel: ['square', 1], day: ['square', 0.9], gameboy: ['square', 1], business: ['sine', 1.2] };
+  var WAVE = { pixel: ['square', 1], day: ['square', 0.9], meydan: ['triangle', 1.25], business: ['sine', 1.2] };
   function ctx() {
     if (!ac) {
       var A = g.AudioContext || g.webkitAudioContext; if (!A) return null;

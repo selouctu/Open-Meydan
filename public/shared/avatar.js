@@ -1,7 +1,7 @@
 /* Shared SVG definitions for the pixel crowd. Call Avatar.defs() once per page. */
 (function (g) {
   'use strict';
-  // Game Boy filter: brightness mapped onto the four original greens
+  // Reserved for colour effects on the pixel crowd
   function defs() {
     return '<svg width="0" height="0" class="defs" aria-hidden="true"><filter id="gb" color-interpolation-filters="sRGB">' +
       '<feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/>' +

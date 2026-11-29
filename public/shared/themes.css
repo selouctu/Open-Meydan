@@ -10,30 +10,30 @@
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Mono;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 
-/* Four worlds, one pixel crowd. Every screen reads the same variables. */
+/* Four worlds, one pixel crowd. Pixel font only for big headings, everything you have to read is in a plain font. */
 [data-theme=pixel]{
   --bg:#1b1035;--bg2:#2a1a52;--card:#2f1f5c;--ink:#ffffff;--muted:#b9aee0;--line:#ffffff;
   --accent:#f9c623;--accent2:#ff5fa2;--ok:#4be08a;--bad:#6b5b95;--on-accent:#1b1035;
   --c0:#f9c623;--c1:#ff5fa2;--c2:#4fc3f7;--c3:#4be08a;--c4:#ff8a3d;--c5:#b388ff;
-  --font:Pixelify,Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
+  --font:Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
   --radius:0px;--bw:4px;--shadow:6px 6px 0 #000;--head-w:700;--track:0;
-  --tsh:4px 4px 0 #000;--tsh2:6px 6px 0 #000;--tshs:3px 3px 0 #000;--bsh:4px 4px 0 #000;
+  --tsh:3px 3px 0 #000;--tsh2:5px 5px 0 #000;--tshs:2px 2px 0 #000;--bsh:4px 4px 0 #000;
 }
 [data-theme=day]{
   --bg:#8fd3ff;--bg2:#c9ecff;--card:#ffffff;--ink:#1b1035;--muted:#4a4370;--line:#1b1035;
   --accent:#ff5fa2;--accent2:#e8590c;--ok:#2f9e44;--bad:#b8c4d6;--on-accent:#ffffff;
   --c0:#f59f00;--c1:#e64980;--c2:#1c7ed6;--c3:#2f9e44;--c4:#e8590c;--c5:#7048e8;
-  --font:Pixelify,Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
+  --font:Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
   --radius:0px;--bw:4px;--shadow:6px 6px 0 #1b1035;--head-w:700;--track:0;
-  --tsh:4px 4px 0 #fff;--tsh2:6px 6px 0 #fff;--tshs:3px 3px 0 #fff;--bsh:4px 4px 0 #1b1035;
+  --tsh:3px 3px 0 rgba(255,255,255,.85);--tsh2:5px 5px 0 rgba(255,255,255,.85);--tshs:2px 2px 0 rgba(255,255,255,.85);--bsh:4px 4px 0 #1b1035;
 }
-[data-theme=gameboy]{
-  --bg:#9bbc0f;--bg2:#8bac0f;--card:#8bac0f;--ink:#0f380f;--muted:#306230;--line:#0f380f;
-  --accent:#0f380f;--accent2:#306230;--ok:#0f380f;--bad:#8bac0f;--on-accent:#9bbc0f;
-  --c0:#0f380f;--c1:#306230;--c2:#0f380f;--c3:#306230;--c4:#0f380f;--c5:#306230;
-  --font:Pixelify,Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
-  --radius:0px;--bw:4px;--shadow:6px 6px 0 #306230;--head-w:700;--track:0;
-  --tsh:4px 4px 0 #8bac0f;--tsh2:6px 6px 0 #8bac0f;--tshs:3px 3px 0 #8bac0f;--bsh:4px 4px 0 #306230;
+[data-theme=meydan]{
+  --bg:#1a1838;--bg2:#2a2552;--card:#16304c;--ink:#fbf3e4;--muted:#d4c6ad;--line:#e8c77a;
+  --accent:#f2a516;--accent2:#ff6b6b;--ok:#3ccf91;--bad:#4a4870;--on-accent:#1a1838;
+  --c0:#f2a516;--c1:#ff6b6b;--c2:#2ec4c8;--c3:#3ccf91;--c4:#8fa8ff;--c5:#f08bd0;
+  --font:Grotesk,system-ui,sans-serif;--head:Pixelify,Grotesk,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--num:Mono,ui-monospace,monospace;
+  --radius:6px;--bw:3px;--shadow:6px 6px 0 #0c0b1f;--head-w:700;--track:0;
+  --tsh:3px 3px 0 #0c0b1f;--tsh2:5px 5px 0 #0c0b1f;--tshs:2px 2px 0 #0c0b1f;--bsh:3px 3px 0 #0c0b1f;
 }
 [data-theme=business]{
   --bg:#0b1730;--bg2:#13254a;--card:#12234a;--ink:#f3f6fb;--muted:#94a3c4;--line:#2b4170;
@@ -44,6 +44,4 @@
   --tsh:none;--tsh2:none;--tshs:none;--bsh:none;
 }
 
-/* Game Boy: every character is redrawn in four greens */
-[data-theme=gameboy] .fg svg{filter:url(#gb)}
 @media (prefers-reduced-motion:reduce){.fg *{animation:none!important}}
