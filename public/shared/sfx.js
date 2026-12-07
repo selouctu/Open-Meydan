@@ -36,6 +36,7 @@
     clap: function () { nz(0, 0.05, 0.08); },
     go: function () { tn(N(72), 0, 0.12, { v: 0.07 }); tn(N(72), 0.25, 0.12, { v: 0.07 }); tn(N(84), 0.5, 0.35, { v: 0.08 }); },
     win: function () { nz(0, 0.25, 0.05); [72, 76, 79, 84, 88].forEach(function (m, k) { tn(N(m), 0.05 + k * 0.06, 0.08, { v: 0.06 }); }); tn(N(91), 0.36, 0.5, { v: 0.07 }); },
+    level: function () { [60, 64, 67, 72, 76, 79, 84].forEach(function (m, k) { tn(N(m), k * 0.06, 0.08, { v: 0.055 }); }); tn(N(88), 0.45, 0.45, { v: 0.06 }); },
     roll: function () { for (var k = 0; k < 14; k++) tn(N(70 + (k % 4) * 3), k * 0.07, 0.05, { v: 0.035 }); },
     fanfare: function () {
       [[72, 0], [72, 0.12], [72, 0.24], [76, 0.36], [79, 0.6], [76, 0.84], [79, 0.96], [84, 1.1]].forEach(function (x) {
@@ -47,6 +48,7 @@
     style: function (theme) { var w = WAVE[theme] || WAVE.pixel; wave = w[0]; gain = w[1]; },
     enable: function (v) { on = !!v; if (on) ctx(); return on; },
     get on() { return on; },
+    state: function () { return ac ? ac.state : 'none'; },
     play: function (name) { if (!on || !S[name] || document.hidden || !ctx()) return; try { S[name](); } catch (e) { } }
   };
 })(window);

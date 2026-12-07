@@ -1,15 +1,36 @@
 {
   "name": "open-meydan",
-  "version": "1.0.0",
-  "description": "Make the room talk back. Live polls, quizzes, applause meter, tug of war, word clouds and questions, where every person in the audience walks onto the stage as their own character.",
+  "version": "2.0.0",
+  "description": "Make the room talk back. Every person in the audience walks onto your stage as their own pixel character: polls, quizzes, estimates, word clouds, questions, chapters as levels, an online exam, a prompter and a remote. Self-hosted, no dependencies.",
   "license": "MIT",
   "author": "Selim Uçar",
-  "repository": { "type": "git", "url": "https://github.com/selouctu/Open-Meydan.git" },
-  "keywords": ["presentation", "audience", "interactive", "live-poll", "quiz", "talk", "speaker", "pixel-art", "self-hosted"],
-  "engines": { "node": ">=18" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/selouctu/Open-Meydan.git"
+  },
+  "keywords": [
+    "presentation",
+    "audience",
+    "audience-engagement",
+    "interactive",
+    "live-poll",
+    "quiz",
+    "classroom",
+    "workshop",
+    "talk",
+    "speaker",
+    "prompter",
+    "pixel-art",
+    "self-hosted",
+    "no-dependencies"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
     "demo": "node tools/export-demo.js",
-    "test": "node tools/test.js"
+    "test": "node tools/test.js && node tools/test-server.js",
+    "hash-password": "node tools/hash-password.js"
   }
 }

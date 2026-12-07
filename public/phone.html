@@ -12,21 +12,12 @@
 </head>
 <body>
 <main id="app">
-  <section id="build" hidden>
-    <h1 id="b-t"></h1>
-    <p class="muted" id="b-s"></p>
-    <div class="preview"><div id="pv"></div></div>
-    <div id="opts"></div>
-    <button type="button" class="ghost" id="rnd"></button>
-    <label class="field"><span id="n-l"></span><input id="name" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="go"></label>
-    <p class="err" id="err" hidden></p>
-    <button type="button" class="main" id="go"></button>
-    <p class="tiny" id="priv"></p>
-  </section>
+  <section id="build" hidden></section>
   <section id="room" hidden>
-    <header class="me"><div id="mini"></div><b id="myname"></b><button type="button" class="link" id="edit"></button></header>
+    <header class="me"><div id="mini"></div><b id="myname"></b><span id="mystars"></span><button type="button" class="link" id="edit"></button></header>
     <div id="panel"></div>
   </section>
+  <section id="removed" class="wait" hidden><div class="big">✋</div><p class="muted"></p></section>
   <p id="off" hidden>…</p>
 </main>
 <script src="shared/figur.js"></script>

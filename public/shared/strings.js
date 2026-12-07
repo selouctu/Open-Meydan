@@ -18,7 +18,24 @@
       scaleSend: 'Send', place: 'Your place', points: 'correct', thanks: 'Thanks for being part of it!', tapHint: 'Tap the button as fast as you can',
       teamPicked: 'You are on team', waitGo: 'Wait for the start signal', spotYou: 'It’s you! Look at the stage.', privacy: 'No login, no tracking, just your first name.',
       demoJoin: 'Join with the phone in this demo', you: 'You', clap: 'Clap!', lv0: 'Polite', lv1: 'Warm', lv2: 'Loud', lv3: 'Thunder', lv4: 'Standing ovation',
-      qBad: 'Please put that another way.', pulls: 'pulls', team: 'Team', joined: 'joined', left: 'left', peak: 'Peak', total: 'Total'
+      qBad: 'Please put that another way.', pulls: 'pulls', team: 'Team', joined: 'joined', left: 'left', peak: 'Peak', total: 'Total',
+      // new in 2.0
+      estPh: 'Your guess', estTruth: 'The answer', closest: 'Closest guesses', median: 'Middle guess', yourGuess: 'Your guess', offBy: 'off by', guesses: 'guesses',
+      reflectHint: 'Only you see this. Nothing leaves your phone.', reflectNote: 'Your thoughts (stay on this phone)', reflectDone: 'I am done', reflectThanks: 'Done. Your answer stays on your phone.',
+      reflectStage: 'Think about it on your phone. Nobody sees your answer.', doneOf: 'done',
+      secsLeft: 's left', timeUp: 'Time is up', level: 'Level', map: 'The way', chapter: 'Chapter',
+      wave: 'Wave', cheer: 'Jump', waved: 'Your character waves on the big screen!',
+      optIn: 'I may be drawn', optInSub: 'If the spotlight picks you, your phone lights up and the speaker may talk to you.',
+      removed: 'You were removed from this room.', presets: 'Ready-made characters', orBuild: 'Or build your own', save: 'Save', cancel: 'Cancel', privLink: 'Privacy',
+      swipe: 'Swipe for more. You can change everything afterwards.', stars: 'correct', yourRank: 'You are', quick: 'Quick round', liveBadge: 'Live', anon: 'Anonymous',
+      catG: 'Clothes', catK: 'Colour', catX: 'Head & glasses', catE: 'Extra colour', catA: 'In hand', catB: 'Beard', catF: 'Hair', catC: 'Hair colour', catH: 'Skin', catS: 'Shoes',
+      n_f: ['Short', 'Curls', 'Long', 'Ponytail', 'Bun', 'Headscarf', 'Mohawk', 'Bald'],
+      n_x: ['None', 'Glasses', 'Sunglasses', 'Headphones', 'Cap', 'Beanie', 'Crown', 'Fez', 'Prayer cap', 'Kavuk (turban)', 'Turban', 'Börk (Janissary)'],
+      n_g: ['Hoodie', 'Kaftan', 'Robe', 'Vest', 'Suit and tie'], n_a: ['Nothing', 'Prayer beads', 'Book', 'Rug'], n_b: ['No beard', 'Beard', 'Moustache'],
+      n_k: ['Teal', 'Pink', 'Black', 'Purple', 'Yellow', 'Blue', 'Red', 'White', 'Green', 'Orange'],
+      n_e: ['Like the shoes', 'Black', 'White', 'Red', 'Orange', 'Yellow', 'Green', 'Turquoise', 'Blue', 'Purple', 'Pink'],
+      n_c: ['Black', 'Dark brown', 'Brown', 'Auburn', 'Blond', 'Pink', 'Turquoise', 'Purple', 'Orange', 'White', 'Grey'],
+      n_h: ['Very light', 'Light', 'Medium', 'Tan', 'Dark', 'Very dark'], n_s: ['White', 'Black', 'Yellow', 'Pink', 'Turquoise', 'Red']
     },
     de: {
       join: 'Mach mit dem Handy mit', people: 'im Saal', undecided: 'Noch am Überlegen', vote: 'Abstimmen auf dem Handy',
@@ -35,7 +52,23 @@
       scaleSend: 'Senden', place: 'Dein Platz', points: 'richtig', thanks: 'Danke fürs Mitmachen!', tapHint: 'Tippe so schnell du kannst',
       teamPicked: 'Du bist im Team', waitGo: 'Warte auf das Startsignal', spotYou: 'Du bist dran! Schau nach vorne.', privacy: 'Ohne Anmeldung, ohne Tracking, nur mit Vornamen.',
       demoJoin: 'Mach mit dem Handy in der Demo mit', you: 'Du', clap: 'Klatschen!', lv0: 'Höflich', lv1: 'Warm', lv2: 'Laut', lv3: 'Donner', lv4: 'Standing Ovations',
-      qBad: 'Bitte formuliere das anders.', pulls: 'Züge', team: 'Team', joined: 'dabei', left: 'übrig', peak: 'Spitze', total: 'Gesamt'
+      qBad: 'Bitte formuliere das anders.', pulls: 'Züge', team: 'Team', joined: 'dabei', left: 'übrig', peak: 'Spitze', total: 'Gesamt',
+      estPh: 'Deine Schätzung', estTruth: 'Die Antwort', closest: 'Am nächsten dran', median: 'Mittlere Schätzung', yourGuess: 'Deine Schätzung', offBy: 'daneben um', guesses: 'Schätzungen',
+      reflectHint: 'Das siehst nur du. Nichts verlässt dein Handy.', reflectNote: 'Deine Gedanken (bleiben auf diesem Handy)', reflectDone: 'Ich bin fertig', reflectThanks: 'Fertig. Deine Antwort bleibt auf deinem Handy.',
+      reflectStage: 'Denk auf deinem Handy darüber nach. Niemand sieht deine Antwort.', doneOf: 'fertig',
+      secsLeft: ' s übrig', timeUp: 'Zeit um', level: 'Level', map: 'Der Weg', chapter: 'Kapitel',
+      wave: 'Winken', cheer: 'Springen', waved: 'Deine Figur winkt vorne auf der Leinwand!',
+      optIn: 'Ich darf ausgelost werden', optInSub: 'Wenn das Spotlight dich zieht, leuchtet dein Handy auf und der Speaker spricht dich vielleicht an.',
+      removed: 'Du wurdest aus diesem Saal entfernt.', presets: 'Fertige Charaktere', orBuild: 'Oder selbst bauen', save: 'Speichern', cancel: 'Abbrechen', privLink: 'Datenschutz',
+      swipe: 'Wischen für mehr. Danach kannst du alles noch ändern.', stars: 'richtig', yourRank: 'Du bist', quick: 'Schnellrunde', liveBadge: 'Live', anon: 'Anonym',
+      catG: 'Kleidung', catK: 'Farbe', catX: 'Kopf & Brille', catE: 'Extrafarbe', catA: 'In der Hand', catB: 'Bart', catF: 'Frisur', catC: 'Haarfarbe', catH: 'Haut', catS: 'Schuhe',
+      n_f: ['Kurz', 'Locken', 'Lang', 'Zopf', 'Dutt', 'Kopftuch', 'Iro', 'Glatze'],
+      n_x: ['Ohne', 'Brille', 'Sonnenbrille', 'Kopfhörer', 'Cap', 'Mütze', 'Krone', 'Fes', 'Takke (Gebetsmütze)', 'Kavuk (Turban)', 'Sarık (Turban)', 'Börk (Yeniçeri)'],
+      n_g: ['Hoodie', 'Kaftan', 'Cübbe (Mantel)', 'Yelek (Weste)', 'Anzug mit Krawatte'], n_a: ['Nichts', 'Tesbih (Gebetskette)', 'Buch', 'Teppich'], n_b: ['Ohne Bart', 'Bart', 'Schnurrbart'],
+      n_k: ['Petrol', 'Pink', 'Schwarz', 'Lila', 'Gelb', 'Blau', 'Rot', 'Weiß', 'Grün', 'Orange'],
+      n_e: ['Wie die Schuhe', 'Schwarz', 'Weiß', 'Rot', 'Orange', 'Gelb', 'Grün', 'Türkis', 'Blau', 'Lila', 'Pink'],
+      n_c: ['Schwarz', 'Dunkelbraun', 'Braun', 'Rotbraun', 'Blond', 'Pink', 'Türkis', 'Lila', 'Orange', 'Weiß', 'Grau'],
+      n_h: ['Sehr hell', 'Hell', 'Mittel', 'Gebräunt', 'Dunkel', 'Sehr dunkel'], n_s: ['Weiß', 'Schwarz', 'Gelb', 'Pink', 'Türkis', 'Rot']
     },
     tr: {
       join: 'Telefonunla katıl', people: 'salonda', undecided: 'Hâlâ düşünüyor', vote: 'Telefonundan oy ver',
@@ -52,8 +85,25 @@
       scaleSend: 'Gönder', place: 'Sıralaman', points: 'doğru', thanks: 'Katıldığın için teşekkürler!', tapHint: 'Butona olabildiğince hızlı bas',
       teamPicked: 'Takımın:', waitGo: 'Başlama işaretini bekle', spotYou: 'Sıra sende! Sahneye bak.', privacy: 'Kayıt yok, takip yok, sadece adın.',
       demoJoin: 'Bu demoda telefonla katıl', you: 'Sen', clap: 'Alkışla!', lv0: 'Kibar', lv1: 'Sıcak', lv2: 'Gür', lv3: 'Gök gürültüsü', lv4: 'Ayakta alkış',
-      qBad: 'Lütfen bunu başka türlü yaz.', pulls: 'çekiş', team: 'Takım', joined: 'katıldı', left: 'kaldı', peak: 'Zirve', total: 'Toplam'
+      qBad: 'Lütfen bunu başka türlü yaz.', pulls: 'çekiş', team: 'Takım', joined: 'katıldı', left: 'kaldı', peak: 'Zirve', total: 'Toplam',
+      estPh: 'Tahminin', estTruth: 'Doğru cevap', closest: 'En yakın tahminler', median: 'Ortanca tahmin', yourGuess: 'Tahminin', offBy: 'fark', guesses: 'tahmin',
+      reflectHint: 'Bunu sadece sen görürsün. Hiçbir şey telefonundan çıkmaz.', reflectNote: 'Düşüncelerin (bu telefonda kalır)', reflectDone: 'Bitirdim', reflectThanks: 'Tamam. Cevabın telefonunda kalıyor.',
+      reflectStage: 'Telefonunda düşün. Cevabını kimse görmez.', doneOf: 'bitirdi',
+      secsLeft: ' sn kaldı', timeUp: 'Süre doldu', level: 'Seviye', map: 'Yol', chapter: 'Bölüm',
+      wave: 'El salla', cheer: 'Zıpla', waved: 'Karakterin büyük ekranda el sallıyor!',
+      optIn: 'Kurada çıkabilirim', optInSub: 'Spot ışığı seni seçerse telefonun parlar ve konuşmacı sana söz verebilir.',
+      removed: 'Bu salondan çıkarıldın.', presets: 'Hazır karakterler', orBuild: 'Ya da kendin oluştur', save: 'Kaydet', cancel: 'Vazgeç', privLink: 'Gizlilik',
+      swipe: 'Daha fazlası için kaydır. Sonra her şeyi değiştirebilirsin.', stars: 'doğru', yourRank: 'Sıran', quick: 'Hızlı tur', liveBadge: 'Canlı', anon: 'Anonim',
+      catG: 'Kıyafet', catK: 'Renk', catX: 'Baş ve gözlük', catE: 'Ek renk', catA: 'Elinde', catB: 'Sakal', catF: 'Saç', catC: 'Saç rengi', catH: 'Ten', catS: 'Ayakkabı',
+      n_f: ['Kısa', 'Kıvırcık', 'Uzun', 'At kuyruğu', 'Topuz', 'Başörtüsü', 'Mohikan', 'Kel'],
+      n_x: ['Yok', 'Gözlük', 'Güneş gözlüğü', 'Kulaklık', 'Şapka', 'Bere', 'Taç', 'Fes', 'Takke', 'Kavuk', 'Sarık', 'Börk (Yeniçeri)'],
+      n_g: ['Kapüşonlu', 'Kaftan', 'Cübbe', 'Yelek', 'Takım elbise'], n_a: ['Hiçbir şey', 'Tesbih', 'Kitap', 'Seccade'], n_b: ['Sakalsız', 'Sakal', 'Bıyık'],
+      n_k: ['Petrol', 'Pembe', 'Siyah', 'Mor', 'Sarı', 'Mavi', 'Kırmızı', 'Beyaz', 'Yeşil', 'Turuncu'],
+      n_e: ['Ayakkabı gibi', 'Siyah', 'Beyaz', 'Kırmızı', 'Turuncu', 'Sarı', 'Yeşil', 'Turkuaz', 'Mavi', 'Mor', 'Pembe'],
+      n_c: ['Siyah', 'Koyu kahve', 'Kahverengi', 'Kızıl', 'Sarı', 'Pembe', 'Turkuaz', 'Mor', 'Turuncu', 'Beyaz', 'Gri'],
+      n_h: ['Çok açık', 'Açık', 'Orta', 'Esmer', 'Koyu', 'Çok koyu'], n_s: ['Beyaz', 'Siyah', 'Sarı', 'Pembe', 'Turkuaz', 'Kırmızı']
     }
   };
-  g.MeydanText = function (lang) { var t = S[lang] || S.en; return function (k) { return t[k] || S.en[k] || k; }; };
+  g.MeydanText = function (lang) { var t = S[lang] || S.en; return function (k) { return t[k] != null ? t[k] : (S.en[k] != null ? S.en[k] : k); }; };
+  g.MeydanText.all = S;
 })(typeof window !== 'undefined' ? window : globalThis);

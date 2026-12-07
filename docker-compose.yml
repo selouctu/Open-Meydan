@@ -4,9 +4,15 @@ services:
     ports:
       - "3000:3000"
     environment:
-      MEYDAN_KEY: change-me-to-something-long
+      MEYDAN_KEY: change-me-to-something-long        # presenter key for /stage#k=… and /remote#k=…
+      MEYDAN_PASSWORD: change-me-too                  # admin login at /admin (or MEYDAN_PASSWORD_HASH, see README)
       TALK: talks/demo
+      DATA_DIR: /data                                 # keeps people, answers and the exam across restarts
       # MAX_PEOPLE: 500
+      # MEYDAN_NOINDEX: "1"                           # hide the whole site from search engines
     volumes:
       - ./talks:/app/talks:ro
+      - meydan-data:/data
     restart: unless-stopped
+volumes:
+  meydan-data:

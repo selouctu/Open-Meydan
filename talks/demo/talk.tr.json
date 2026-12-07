@@ -1,17 +1,130 @@
 {
   "title": "Salon da söz alsın",
-  "speaker": "Senin adın",
+  "speaker": "Adın",
   "lang": "tr",
   "theme": "pixel",
   "sound": true,
   "joinUrl": "",
+  "characters": [
+    {
+      "name": "Konuşmacı",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 0,
+        "k": 2,
+        "x": 0,
+        "s": 1,
+        "b": 0,
+        "e": 3,
+        "g": 4,
+        "a": 0
+      }
+    },
+    {
+      "name": "Profesör",
+      "look": {
+        "h": 1,
+        "f": 7,
+        "c": 9,
+        "k": 8,
+        "x": 1,
+        "s": 1,
+        "b": 1,
+        "e": 1,
+        "g": 3,
+        "a": 2
+      }
+    },
+    {
+      "name": "Sultan",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 1,
+        "k": 6,
+        "x": 9,
+        "s": 1,
+        "b": 1,
+        "e": 5,
+        "g": 1,
+        "a": 0
+      }
+    },
+    {
+      "name": "Sanatçı",
+      "look": {
+        "h": 3,
+        "f": 1,
+        "c": 5,
+        "k": 3,
+        "x": 5,
+        "s": 4,
+        "b": 0,
+        "e": 9,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "Oyuncu",
+      "look": {
+        "h": 4,
+        "f": 0,
+        "c": 0,
+        "k": 5,
+        "x": 3,
+        "s": 2,
+        "b": 0,
+        "e": 10,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "Âlime",
+      "look": {
+        "h": 0,
+        "f": 5,
+        "c": 7,
+        "k": 0,
+        "x": 0,
+        "s": 0,
+        "b": 0,
+        "e": 0,
+        "g": 2,
+        "a": 2
+      }
+    },
+    {
+      "name": "Mühendis",
+      "look": {
+        "h": 5,
+        "f": 2,
+        "c": 4,
+        "k": 4,
+        "x": 4,
+        "s": 5,
+        "b": 0,
+        "e": 7,
+        "g": 0,
+        "a": 0
+      }
+    }
+  ],
   "slides": [
     {
       "type": "title",
-      "eyebrow": "Open Meydan Demo",
+      "eyebrow": "Open Meydan demosu",
       "title": "Salon da söz alsın",
-      "subtitle": "Üç dakikalık bir tur. Telefonla katıl ve sahneye nasıl yürüdüğünü izle.",
-      "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+      "subtitle": "Kısa bir tur. Telefonunla katıl ve sahneye yürüyüşünü izle.",
+      "notes": "Hoş geldiniz. Siz konuşurken katılımcılar kodu okutuyor ve karakterleri aşağıdan sahneye giriyor."
+    },
+    {
+      "type": "chapter",
+      "title": "Meydan",
+      "subtitle": "Kimler burada?",
+      "notes": "Bölümler sunumunu seviyelere çevirir. Harita nerede olduğunuzu gösterir, rozet köşede kalır."
     },
     {
       "type": "text",
@@ -20,9 +133,9 @@
       "points": [
         "İstanbul, Tahran, Kahire, Saraybosna: her şehrin bir meydanı var",
         "İnsanlar orada buluşur, tartışır, alışveriş yapar ve kutlar",
-        "Open Meydan, dinleyicilerini tam böyle bir meydana dönüştürür"
+        "Open Meydan dinleyicilerini bir meydana çevirir"
       ],
-      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+      "notes": "Her tıklama bir madde daha gösterir. Prompter senin için işaretler."
     },
     {
       "type": "poll",
@@ -35,7 +148,11 @@
         "Şaşırtıcı bir yer"
       ],
       "spotlight": true,
-      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+      "notes": "Her oy, cevabının altına yürüyen bir insandır. Sütun grafiği insanlardan oluşur. Sonuçtan sonra spot ışığı oy verenlerden birini seçer.",
+      "extra": [
+        "Şaşırtıcı bir yerden izleyen kim? Anlatsana!",
+        "Bir sunum için ofisten neden çıkardın?"
+      ]
     },
     {
       "type": "scale",
@@ -47,59 +164,57 @@
         "Kahve lazım",
         "Koşmaya hazırım"
       ],
-      "notes": "Everyone stands above their number. The reveal drops the average."
+      "notes": "Herkes kendi sayısının üstünde durur. Sonuç ortalamayı gösterir."
+    },
+    {
+      "type": "chapter",
+      "title": "Oyun",
+      "subtitle": "Bilgi yarışması, tahmin, halat",
+      "notes": "Bundan sonraki puanlar bu seviyenin liderlik tablosuna sayılır."
     },
     {
       "type": "quiz",
-      "eyebrow": "Bilgi yarışması",
-      "question": "Bir odaya kaç kişi katılabilir?",
+      "eyebrow": "Hızlı tur",
+      "question": "Bir salona kaç kişi katılabilir?",
       "options": [
         "Ücretsiz pakette 50",
         "Varsayılan 500, istersen daha fazla",
         "5.000, ama sadece lisansla"
       ],
       "correct": 1,
-      "explain": "Ne paket var ne lisans ücreti. Açık kaynak. Tek bir ayar, MAX_PEOPLE, sınırı belirler.",
+      "seconds": 20,
+      "explain": "Paket de lisans ücreti de yok. Açık kaynak. Tek bir ayar, MAX_PEOPLE, belirler.",
+      "notes": "Saatte yirmi saniye var. Eşitlikte hızlı ve doğru cevaplayan kazanır."
+    },
+    {
+      "type": "estimate",
+      "eyebrow": "Tahmin",
+      "question": "Burj Khalifa kaç metre yüksekliğinde?",
+      "subtitle": "Dünyanın en yüksek binası, 2010’da Dubai’de tamamlandı.",
+      "unit": "m",
+      "answer": 828,
+      "min": 0,
+      "max": 5000,
       "spotlight": true,
-      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+      "notes": "Herkes bir sayı yazar. Sonuçta herkes tahminine göre dizilir, gerçek değer gösterilir ve en yakın üç kişi açıklanır."
     },
     {
       "type": "applause",
       "eyebrow": "Alkışmetre",
-      "title": "Yanındaki kişi için büyük bir alkış",
+      "title": "Yanındaki kişiye kocaman bir alkış",
       "seconds": 10,
-      "notes": "First click: get ready. Second click: ten seconds of tapping. Third click: the result."
+      "notes": "İlk tık: hazırlan. İkinci tık: on saniye boyunca bas. Üçüncü tık: sonuç."
     },
     {
       "type": "tug",
       "eyebrow": "Halat çekme",
-      "question": "Bir konuşmadan akılda ne kalır?",
+      "question": "Bir sunumdan akılda ne kalır?",
       "teams": [
         "Slaytlar",
         "Hikâyeler"
       ],
       "seconds": 15,
-      "notes": "People pick a side first. Then both teams tap to pull the rope."
-    },
-    {
-      "type": "words",
-      "eyebrow": "Kelime bulutu",
-      "question": "Mükemmel bir konuşmayı tek kelimeyle anlat",
-      "max": 3,
-      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
-    },
-    {
-      "type": "qa",
-      "eyebrow": "Sorular",
-      "title": "Bana her şeyi sorabilirsin",
-      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
-    },
-    {
-      "type": "timer",
-      "eyebrow": "Zamanlayıcı",
-      "title": "Yanındakine dön: buradan alıp götüreceğin bir fikir",
-      "seconds": 30,
-      "notes": "Big countdown for group work. The last five seconds tick."
+      "notes": "Önce herkes bir taraf seçer. Sonra iki takım da halatı çekmek için basar."
     },
     {
       "type": "quiz",
@@ -107,25 +222,107 @@
       "question": "Meydan ne demek?",
       "options": [
         "Bir kahve çeşidi",
-        "Açık bir şehir alanı",
+        "Halka açık bir alan",
         "Bir davul"
       ],
       "correct": 1,
       "explain": "Meydan, maidan, midan: şehrin bir araya geldiği açık alan.",
-      "notes": "Second quiz, so the leaderboard gets exciting."
+      "notes": "Bu seviyedeki ikinci soru, liderlik tablosu heyecanlansın diye."
     },
     {
       "type": "leaderboard",
-      "title": "En çok kim bildi?",
-      "notes": "Top three stand on the podium."
+      "scope": "chapter",
+      "title": "Seviye 2: En çok kim bildi?",
+      "notes": "Sadece bu bölümün soruları sayılır. Eşit puanda daha hızlı olan kazanır."
+    },
+    {
+      "type": "chapter",
+      "title": "Sohbet",
+      "subtitle": "Düşün, yaz, sor",
+      "notes": "Son seviye sakin: özel bir soru, bir kelime bulutu ve sizin sorularınız."
+    },
+    {
+      "type": "reflect",
+      "eyebrow": "Tefekkür",
+      "question": "Bir sonraki sunumunda neyi farklı yapacaksın?",
+      "placeholder": "Bunu kimse görmez. Ben bile.",
+      "notes": "Özel bir soru. Yazılanlar telefonlarda kalır. Sahne sadece kimin bitirdiğini sayar, paylaşmak isteyen birini kurayla seçebilirsin."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Kelime bulutu",
+      "question": "Mükemmel sunumunu tek kelimeyle anlat",
+      "max": 3,
+      "notes": "Kişi başı en fazla üç kelime. Sık yazılanlar büyür. Benzer yazımlar ve küçük yazım hataları birlikte sayılır."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Sorular",
+      "title": "Bana her şeyi sorabilirsin",
+      "anonymous": true,
+      "notes": "Sorular telefonlardan gelir, salon oy verir, cevapladığını kumandadan sabitlersin. Bu tur anonim."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Zamanlayıcı",
+      "title": "Yanındakine dön: hangi fikri alacaksın?",
+      "seconds": 30,
+      "notes": "Grup çalışması için büyük geri sayım. Son beş saniye tıklar."
     },
     {
       "type": "end",
       "eyebrow": "Açık kaynak, MIT lisansı",
-      "title": "Şimdi sıra sende",
-      "subtitle": "Konuşman için tek bir JSON dosyası, başlatmak için tek bir komut. Beş dünya, on etkileşim.",
+      "title": "Şimdi senin olsun",
+      "subtitle": "Sunumun için bir JSON dosyası, çalıştırmak için tek komut. Beş dünya, on dört etkileşim.",
       "link": "https://github.com/selouctu/Open-Meydan",
-      "notes": "Thank you."
+      "notes": "Teşekkürler."
     }
-  ]
+  ],
+  "exam": {
+    "title": "Kısa sınav",
+    "intro": "Az önce gördüklerinle ilgili dört soru. On dakika.",
+    "minutes": 10,
+    "questions": [
+      {
+        "q": "Bir ankette oy verince ne olur?",
+        "options": [
+          "Karakterin cevabının altına yürür",
+          "Bir grafikte çubuk büyür",
+          "Sahnede hiçbir şey olmaz"
+        ],
+        "correct": 0,
+        "explain": "Sütun grafiği insanlardan oluşur."
+      },
+      {
+        "q": "Tefekkürde yazdıklarını kim görür?",
+        "options": [
+          "Bütün salon",
+          "Sadece konuşmacı",
+          "Sadece sen"
+        ],
+        "correct": 2,
+        "explain": "Telefonundan hiç çıkmaz. Sahne sadece kimin bitirdiğini sayar."
+      },
+      {
+        "q": "Liderlik tablosunda eşitliği ne bozar?",
+        "options": [
+          "İsim",
+          "Kimin daha hızlı cevapladığı",
+          "Şans"
+        ],
+        "correct": 1,
+        "explain": "Eşit puanda daha hızlı olan kazanır."
+      },
+      {
+        "q": "Hangi dünya yok?",
+        "options": [
+          "Game Boy",
+          "Meydan",
+          "Su altı"
+        ],
+        "correct": 2,
+        "explain": "Gece, Meydan, Game Boy, Classic ve Business."
+      }
+    ]
+  }
 }

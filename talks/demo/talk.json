@@ -5,13 +5,126 @@
   "theme": "pixel",
   "sound": true,
   "joinUrl": "",
+  "characters": [
+    {
+      "name": "The Speaker",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 0,
+        "k": 2,
+        "x": 0,
+        "s": 1,
+        "b": 0,
+        "e": 3,
+        "g": 4,
+        "a": 0
+      }
+    },
+    {
+      "name": "The Professor",
+      "look": {
+        "h": 1,
+        "f": 7,
+        "c": 9,
+        "k": 8,
+        "x": 1,
+        "s": 1,
+        "b": 1,
+        "e": 1,
+        "g": 3,
+        "a": 2
+      }
+    },
+    {
+      "name": "The Sultan",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 1,
+        "k": 6,
+        "x": 9,
+        "s": 1,
+        "b": 1,
+        "e": 5,
+        "g": 1,
+        "a": 0
+      }
+    },
+    {
+      "name": "The Artist",
+      "look": {
+        "h": 3,
+        "f": 1,
+        "c": 5,
+        "k": 3,
+        "x": 5,
+        "s": 4,
+        "b": 0,
+        "e": 9,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "The Gamer",
+      "look": {
+        "h": 4,
+        "f": 0,
+        "c": 0,
+        "k": 5,
+        "x": 3,
+        "s": 2,
+        "b": 0,
+        "e": 10,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "The Scholar",
+      "look": {
+        "h": 0,
+        "f": 5,
+        "c": 7,
+        "k": 0,
+        "x": 0,
+        "s": 0,
+        "b": 0,
+        "e": 0,
+        "g": 2,
+        "a": 2
+      }
+    },
+    {
+      "name": "The Engineer",
+      "look": {
+        "h": 5,
+        "f": 2,
+        "c": 4,
+        "k": 4,
+        "x": 4,
+        "s": 5,
+        "b": 0,
+        "e": 7,
+        "g": 0,
+        "a": 0
+      }
+    }
+  ],
   "slides": [
     {
       "type": "title",
       "eyebrow": "Open Meydan demo",
       "title": "Make the room talk back",
-      "subtitle": "A three minute tour. Join on the phone and watch yourself walk onto the stage.",
+      "subtitle": "A short tour. Join on the phone and watch yourself walk onto the stage.",
       "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+    },
+    {
+      "type": "chapter",
+      "title": "The square",
+      "subtitle": "Who is here?",
+      "notes": "Chapters turn your talk into levels. The map shows where you are, the badge stays in the corner."
     },
     {
       "type": "text",
@@ -22,7 +135,7 @@
         "It is where people meet, argue, trade and celebrate",
         "Open Meydan turns your audience into one"
       ],
-      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+      "notes": "Each click reveals one point. The prompter ticks them off for you."
     },
     {
       "type": "poll",
@@ -35,7 +148,11 @@
         "Somewhere surprising"
       ],
       "spotlight": true,
-      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter.",
+      "extra": [
+        "Who is watching from somewhere surprising? Tell us where!",
+        "What would make you leave the office for a talk?"
+      ]
     },
     {
       "type": "scale",
@@ -50,8 +167,14 @@
       "notes": "Everyone stands above their number. The reveal drops the average."
     },
     {
+      "type": "chapter",
+      "title": "The game",
+      "subtitle": "Quiz, guess, pull",
+      "notes": "Points from here on count for the level leaderboard."
+    },
+    {
       "type": "quiz",
-      "eyebrow": "Quiz",
+      "eyebrow": "Quick round",
       "question": "How many people can join one room?",
       "options": [
         "50 on the free plan",
@@ -59,9 +182,21 @@
         "5,000, but only with a licence"
       ],
       "correct": 1,
-      "explain": "There are no plans and no licence fees. It is open source. One setting, MAX_PEOPLE, sets the limit.",
+      "seconds": 20,
+      "explain": "There are no plans and no licence fees. It is open source. One setting, MAX_PEOPLE, decides.",
+      "notes": "Twenty seconds on the clock. Fast right answers win ties on the leaderboard."
+    },
+    {
+      "type": "estimate",
+      "eyebrow": "Estimate",
+      "question": "How tall is the Burj Khalifa?",
+      "subtitle": "The tallest building in the world, finished in 2010 in Dubai.",
+      "unit": "m",
+      "answer": 828,
+      "min": 0,
+      "max": 5000,
       "spotlight": true,
-      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+      "notes": "Everyone types a number. The reveal lines people up along their guesses, drops the true value and names the three closest."
     },
     {
       "type": "applause",
@@ -82,26 +217,6 @@
       "notes": "People pick a side first. Then both teams tap to pull the rope."
     },
     {
-      "type": "words",
-      "eyebrow": "Word cloud",
-      "question": "Describe your perfect talk in one word",
-      "max": 3,
-      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
-    },
-    {
-      "type": "qa",
-      "eyebrow": "Questions",
-      "title": "Ask me anything",
-      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
-    },
-    {
-      "type": "timer",
-      "eyebrow": "Timer",
-      "title": "Turn to your neighbour: one idea you will steal",
-      "seconds": 30,
-      "notes": "Big countdown for group work. The last five seconds tick."
-    },
-    {
       "type": "quiz",
       "eyebrow": "Last quiz",
       "question": "What does meydan mean?",
@@ -112,20 +227,102 @@
       ],
       "correct": 1,
       "explain": "Meydan, maidan, midan: the open square where a city comes together.",
-      "notes": "Second quiz, so the leaderboard gets exciting."
+      "notes": "Second quiz in this level, so the leaderboard gets exciting."
     },
     {
       "type": "leaderboard",
-      "title": "Who knew the most?",
-      "notes": "Top three stand on the podium."
+      "scope": "chapter",
+      "title": "Level 2: who knew the most?",
+      "notes": "Only the quizzes of this chapter count. Same score: the faster one wins."
+    },
+    {
+      "type": "chapter",
+      "title": "The conversation",
+      "subtitle": "Think, write, ask",
+      "notes": "The last level is calm: a private question, a word cloud and your questions."
+    },
+    {
+      "type": "reflect",
+      "eyebrow": "Reflection",
+      "question": "What is one thing you will do differently in your next talk?",
+      "placeholder": "Nobody sees this. Not even me.",
+      "notes": "A private question. What people type stays on their phones. The stage only counts who is done, and you can draw someone who is willing to share."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Word cloud",
+      "question": "Describe your perfect talk in one word",
+      "max": 3,
+      "notes": "Up to three words each. The most common ones grow. Similar spellings and small typos count together."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Questions",
+      "title": "Ask me anything",
+      "anonymous": true,
+      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote. This one is anonymous."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Timer",
+      "title": "Turn to your neighbour: one idea you will steal",
+      "seconds": 30,
+      "notes": "Big countdown for group work. The last five seconds tick."
     },
     {
       "type": "end",
       "eyebrow": "Open source, MIT licence",
       "title": "Now make it yours",
-      "subtitle": "One JSON file for your talk, one command to run it. Five worlds, ten interactions.",
+      "subtitle": "One JSON file for your talk, one command to run it. Five worlds, fourteen interactions.",
       "link": "https://github.com/selouctu/Open-Meydan",
       "notes": "Thank you."
     }
-  ]
+  ],
+  "exam": {
+    "title": "Pop quiz",
+    "intro": "Four questions about what you just saw. Ten minutes.",
+    "minutes": 10,
+    "questions": [
+      {
+        "q": "What happens when you vote in a poll?",
+        "options": [
+          "Your character walks under your answer",
+          "A bar grows on a chart",
+          "Nothing on the stage"
+        ],
+        "correct": 0,
+        "explain": "The bar chart is made of people."
+      },
+      {
+        "q": "Who sees what you write in a reflection?",
+        "options": [
+          "The whole room",
+          "Only the speaker",
+          "Only you"
+        ],
+        "correct": 2,
+        "explain": "It never leaves your phone. The stage only counts who is done."
+      },
+      {
+        "q": "What decides a tie on the leaderboard?",
+        "options": [
+          "The name",
+          "Who answered faster",
+          "Chance"
+        ],
+        "correct": 1,
+        "explain": "Same score: the faster one wins."
+      },
+      {
+        "q": "Which world does not exist?",
+        "options": [
+          "Game Boy",
+          "Meydan",
+          "Underwater"
+        ],
+        "correct": 2,
+        "explain": "Night, Meydan, Game Boy, Classic and Business."
+      }
+    ]
+  }
 }

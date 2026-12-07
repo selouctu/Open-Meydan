@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<title>Open Meydan Prompter</title>
+<link rel="stylesheet" href="shared/themes.css">
+<link rel="stylesheet" href="prompter.css">
+</head>
+<body>
+<div id="lock" hidden><h1>Open Meydan</h1><p id="lockT"></p><a href="/admin">Admin</a></div>
+<main id="pm" hidden>
+  <header>
+    <b id="pos"></b><span id="kind"></span>
+    <span class="tm"><small id="tElapsed"></small><b id="elapsed">0:00</b></span>
+    <span class="tm"><small id="tSlide"></small><b id="slidetime">0:00</b></span>
+    <span class="tm"><small id="tClock"></small><b id="clock"></b></span>
+    <span id="people"></span><span id="dot" class="dot"></span>
+  </header>
+  <div id="warn" hidden></div>
+  <section class="main">
+    <div class="left">
+      <h1 id="title"></h1>
+      <div id="notes"></div>
+      <div id="extra" hidden><h3 id="xT"></h3><div id="xtra"></div></div>
+    </div>
+    <aside>
+      <div class="pv"><iframe id="pv" title="Stage" tabindex="-1"></iframe></div>
+      <div class="nx"><small id="nxT"></small><b id="nx"></b></div>
+      <div id="live" class="live"></div>
+      <div id="tools" class="row"></div>
+    </aside>
+  </section>
+  <footer><span id="keys"></span><span class="row"><button type="button" id="fminus">A−</button><button type="button" id="fplus">A+</button><button type="button" id="prev">‹</button><button type="button" id="next"></button></span></footer>
+</main>
+<script src="shared/core.js"></script>
+<script src="shared/link.js"></script>
+<script src="shared/presenter.js"></script>
+<script src="prompter.js"></script>
+</body>
+</html>

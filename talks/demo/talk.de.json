@@ -1,28 +1,141 @@
 {
-  "title": "Bring den Saal zum Mitreden",
+  "title": "Lass den Saal mitreden",
   "speaker": "Dein Name",
   "lang": "de",
   "theme": "pixel",
   "sound": true,
   "joinUrl": "",
+  "characters": [
+    {
+      "name": "Die Speakerin",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 0,
+        "k": 2,
+        "x": 0,
+        "s": 1,
+        "b": 0,
+        "e": 3,
+        "g": 4,
+        "a": 0
+      }
+    },
+    {
+      "name": "Der Professor",
+      "look": {
+        "h": 1,
+        "f": 7,
+        "c": 9,
+        "k": 8,
+        "x": 1,
+        "s": 1,
+        "b": 1,
+        "e": 1,
+        "g": 3,
+        "a": 2
+      }
+    },
+    {
+      "name": "Der Sultan",
+      "look": {
+        "h": 2,
+        "f": 0,
+        "c": 1,
+        "k": 6,
+        "x": 9,
+        "s": 1,
+        "b": 1,
+        "e": 5,
+        "g": 1,
+        "a": 0
+      }
+    },
+    {
+      "name": "Die Künstlerin",
+      "look": {
+        "h": 3,
+        "f": 1,
+        "c": 5,
+        "k": 3,
+        "x": 5,
+        "s": 4,
+        "b": 0,
+        "e": 9,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "Der Gamer",
+      "look": {
+        "h": 4,
+        "f": 0,
+        "c": 0,
+        "k": 5,
+        "x": 3,
+        "s": 2,
+        "b": 0,
+        "e": 10,
+        "g": 0,
+        "a": 0
+      }
+    },
+    {
+      "name": "Die Gelehrte",
+      "look": {
+        "h": 0,
+        "f": 5,
+        "c": 7,
+        "k": 0,
+        "x": 0,
+        "s": 0,
+        "b": 0,
+        "e": 0,
+        "g": 2,
+        "a": 2
+      }
+    },
+    {
+      "name": "Die Ingenieurin",
+      "look": {
+        "h": 5,
+        "f": 2,
+        "c": 4,
+        "k": 4,
+        "x": 4,
+        "s": 5,
+        "b": 0,
+        "e": 7,
+        "g": 0,
+        "a": 0
+      }
+    }
+  ],
   "slides": [
     {
       "type": "title",
-      "eyebrow": "Open Meydan Demo",
-      "title": "Bring den Saal zum Mitreden",
-      "subtitle": "Eine Tour in drei Minuten. Mach mit dem Handy mit und sieh zu, wie du auf die Bühne läufst.",
-      "notes": "Welcome everyone. While you talk, people scan the code and their characters walk in at the bottom."
+      "eyebrow": "Open-Meydan-Demo",
+      "title": "Lass den Saal mitreden",
+      "subtitle": "Eine kurze Tour. Mach mit dem Handy mit und sieh zu, wie du auf die Bühne läufst.",
+      "notes": "Willkommen. Während du sprichst, scannen die Leute den Code und ihre Figuren laufen unten ein."
+    },
+    {
+      "type": "chapter",
+      "title": "Der Platz",
+      "subtitle": "Wer ist da?",
+      "notes": "Kapitel machen deinen Vortrag zu Levels. Die Karte zeigt, wo ihr seid, das Abzeichen bleibt in der Ecke."
     },
     {
       "type": "text",
       "eyebrow": "Die Idee",
       "title": "Ein Meydan ist der offene Platz mitten in der Stadt",
       "points": [
-        "In Istanbul, Teheran, Kairo und Sarajevo hat jede Stadt einen",
-        "Hier treffen sich Menschen, diskutieren, handeln und feiern",
-        "Open Meydan macht aus deinem Publikum genau so einen Platz"
+        "Istanbul, Teheran, Kairo, Sarajevo: Jede Stadt hat einen",
+        "Hier treffen sich Leute, streiten, handeln und feiern",
+        "Open Meydan macht dein Publikum zu einem"
       ],
-      "notes": "Each click reveals one point. Keep it short, the fun starts on the next slide."
+      "notes": "Jeder Klick zeigt einen Punkt mehr. Der Prompter hakt sie für dich ab."
     },
     {
       "type": "poll",
@@ -35,7 +148,11 @@
         "Irgendwo Überraschendes"
       ],
       "spotlight": true,
-      "notes": "Every vote is a person walking under their answer. The bar chart is made of people. After the reveal, the spotlight draws one voter."
+      "notes": "Jede Stimme ist ein Mensch, der unter seine Antwort läuft. Das Balkendiagramm besteht aus Leuten. Nach der Auflösung lost das Spotlight jemanden aus.",
+      "extra": [
+        "Wer schaut von irgendwo Überraschendem? Erzähl mal!",
+        "Wofür würdest du für einen Vortrag das Büro verlassen?"
+      ]
     },
     {
       "type": "scale",
@@ -45,30 +162,48 @@
       "max": 10,
       "labels": [
         "Brauche Kaffee",
-        "Bereit zum Sprint"
+        "Bereit zum Rennen"
       ],
-      "notes": "Everyone stands above their number. The reveal drops the average."
+      "notes": "Alle stellen sich über ihre Zahl. Die Auflösung zeigt den Durchschnitt."
+    },
+    {
+      "type": "chapter",
+      "title": "Das Spiel",
+      "subtitle": "Quiz, schätzen, ziehen",
+      "notes": "Ab hier zählen Punkte für die Bestenliste dieses Levels."
     },
     {
       "type": "quiz",
-      "eyebrow": "Quiz",
-      "question": "Wie viele Leute passen in einen Raum?",
+      "eyebrow": "Schnellrunde",
+      "question": "Wie viele Leute können in einem Saal mitmachen?",
       "options": [
         "50 im Gratis-Tarif",
-        "500 als Standard, auf Wunsch mehr",
+        "500 von Haus aus, gern auch mehr",
         "5.000, aber nur mit Lizenz"
       ],
       "correct": 1,
-      "explain": "Es gibt keine Tarife und keine Lizenzgebühren. Es ist Open Source. Eine Einstellung, MAX_PEOPLE, legt die Grenze fest.",
+      "seconds": 20,
+      "explain": "Es gibt keine Tarife und keine Lizenzgebühren. Es ist Open Source. Eine Einstellung, MAX_PEOPLE, entscheidet.",
+      "notes": "Zwanzig Sekunden auf der Uhr. Bei Gleichstand gewinnt, wer schneller richtig lag."
+    },
+    {
+      "type": "estimate",
+      "eyebrow": "Schätzfrage",
+      "question": "Wie hoch ist der Burj Khalifa?",
+      "subtitle": "Das höchste Gebäude der Welt, 2010 in Dubai fertiggestellt.",
+      "unit": "m",
+      "answer": 828,
+      "min": 0,
+      "max": 5000,
       "spotlight": true,
-      "notes": "Quiz answers count towards the leaderboard. Faster correct answers win ties."
+      "notes": "Alle tippen eine Zahl ein. Die Auflösung stellt alle entlang ihrer Schätzung auf, zeigt den echten Wert und nennt die drei, die am nächsten dran waren."
     },
     {
       "type": "applause",
       "eyebrow": "Applaus-Meter",
       "title": "Applaus für die Person neben dir",
       "seconds": 10,
-      "notes": "First click: get ready. Second click: ten seconds of tapping. Third click: the result."
+      "notes": "Erster Klick: bereit machen. Zweiter Klick: zehn Sekunden tippen. Dritter Klick: das Ergebnis."
     },
     {
       "type": "tug",
@@ -79,27 +214,7 @@
         "Geschichten"
       ],
       "seconds": 15,
-      "notes": "People pick a side first. Then both teams tap to pull the rope."
-    },
-    {
-      "type": "words",
-      "eyebrow": "Wortwolke",
-      "question": "Beschreib deinen perfekten Vortrag in einem Wort",
-      "max": 3,
-      "notes": "Up to three words each. The most common ones grow. A word filter keeps it clean."
-    },
-    {
-      "type": "qa",
-      "eyebrow": "Fragen",
-      "title": "Frag mich alles",
-      "notes": "Questions come in from the phones, the room votes them up, you pin the one you answer from the remote."
-    },
-    {
-      "type": "timer",
-      "eyebrow": "Timer",
-      "title": "Dreh dich zu deinem Nachbarn: eine Idee, die du mitnimmst",
-      "seconds": 30,
-      "notes": "Big countdown for group work. The last five seconds tick."
+      "notes": "Erst wählen alle eine Seite. Dann tippen beide Teams, um am Seil zu ziehen."
     },
     {
       "type": "quiz",
@@ -112,20 +227,102 @@
       ],
       "correct": 1,
       "explain": "Meydan, Maidan, Midan: der offene Platz, an dem eine Stadt zusammenkommt.",
-      "notes": "Second quiz, so the leaderboard gets exciting."
+      "notes": "Zweites Quiz in diesem Level, damit die Bestenliste spannend wird."
     },
     {
       "type": "leaderboard",
-      "title": "Wer wusste am meisten?",
-      "notes": "Top three stand on the podium."
+      "scope": "chapter",
+      "title": "Level 2: Wer wusste am meisten?",
+      "notes": "Es zählen nur die Quizze dieses Kapitels. Bei Gleichstand gewinnt, wer schneller war."
+    },
+    {
+      "type": "chapter",
+      "title": "Das Gespräch",
+      "subtitle": "Nachdenken, schreiben, fragen",
+      "notes": "Das letzte Level ist ruhig: eine private Frage, eine Wortwolke und eure Fragen."
+    },
+    {
+      "type": "reflect",
+      "eyebrow": "Reflexion",
+      "question": "Was machst du bei deinem nächsten Vortrag anders?",
+      "placeholder": "Das sieht niemand. Nicht einmal ich.",
+      "notes": "Eine private Frage. Was die Leute schreiben, bleibt auf ihren Handys. Die Bühne zählt nur, wer fertig ist, und du kannst jemanden auslosen, der teilen möchte."
+    },
+    {
+      "type": "words",
+      "eyebrow": "Wortwolke",
+      "question": "Beschreib deinen perfekten Vortrag in einem Wort",
+      "max": 3,
+      "notes": "Bis zu drei Wörter pro Person. Häufige Wörter wachsen. Ähnliche Schreibweisen und kleine Tippfehler zählen zusammen."
+    },
+    {
+      "type": "qa",
+      "eyebrow": "Fragen",
+      "title": "Frag mich alles",
+      "anonymous": true,
+      "notes": "Fragen kommen von den Handys, der Saal stimmt sie hoch, du heftest die an, die du beantwortest. Diese Runde ist anonym."
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Timer",
+      "title": "Dreh dich zu deinem Nachbarn: Welche Idee klaust du?",
+      "seconds": 30,
+      "notes": "Großer Countdown für Gruppenarbeit. Die letzten fünf Sekunden ticken."
     },
     {
       "type": "end",
       "eyebrow": "Open Source, MIT-Lizenz",
       "title": "Jetzt mach es zu deinem",
-      "subtitle": "Eine JSON-Datei für deinen Vortrag, ein Befehl zum Starten. Fünf Welten, zehn Interaktionen.",
+      "subtitle": "Eine JSON-Datei für deinen Vortrag, ein Befehl zum Starten. Fünf Welten, vierzehn Interaktionen.",
       "link": "https://github.com/selouctu/Open-Meydan",
-      "notes": "Thank you."
+      "notes": "Danke."
     }
-  ]
+  ],
+  "exam": {
+    "title": "Kurze Klausur",
+    "intro": "Vier Fragen zu dem, was du gerade gesehen hast. Zehn Minuten.",
+    "minutes": 10,
+    "questions": [
+      {
+        "q": "Was passiert, wenn du in einer Umfrage abstimmst?",
+        "options": [
+          "Deine Figur läuft unter deine Antwort",
+          "Ein Balken wächst in einem Diagramm",
+          "Auf der Bühne passiert nichts"
+        ],
+        "correct": 0,
+        "explain": "Das Balkendiagramm besteht aus Leuten."
+      },
+      {
+        "q": "Wer sieht, was du bei einer Reflexion schreibst?",
+        "options": [
+          "Der ganze Saal",
+          "Nur der Speaker",
+          "Nur du"
+        ],
+        "correct": 2,
+        "explain": "Es verlässt dein Handy nie. Die Bühne zählt nur, wer fertig ist."
+      },
+      {
+        "q": "Was entscheidet bei Gleichstand in der Bestenliste?",
+        "options": [
+          "Der Name",
+          "Wer schneller geantwortet hat",
+          "Der Zufall"
+        ],
+        "correct": 1,
+        "explain": "Bei gleicher Punktzahl gewinnt, wer schneller war."
+      },
+      {
+        "q": "Welche Welt gibt es nicht?",
+        "options": [
+          "Game Boy",
+          "Meydan",
+          "Unterwasser"
+        ],
+        "correct": 2,
+        "explain": "Nacht, Meydan, Game Boy, Classic und Business."
+      }
+    ]
+  }
 }

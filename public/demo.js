@@ -2,26 +2,14 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var NAMES = ['Ayşe', 'Jonas', 'Lina', 'Mateo', 'Priya', 'Kenji', 'Amara', 'Yusuf', 'Sofia', 'Noah', 'Fatima', 'Lukas', 'Mei', 'Omar', 'Elif',
-    'Leon', 'Zara', 'Emre', 'Hana', 'David', 'Nia', 'Can', 'Inès', 'Malik', 'Sara', 'Theo', 'Aylin', 'Ravi', 'Maya', 'Jamal', 'Clara', 'Tariq',
-    'Yara', 'Felix', 'Leyla', 'Arjun', 'Emma', 'Bilal', 'Chloé', 'Kofi', 'Ida', 'Selin', 'Marco', 'Rania', 'Oskar', 'Asha', 'Deniz', 'Paul',
-    'Nour', 'Hugo', 'Esra', 'Kai', 'Lea', 'Samir', 'Mia', 'Tomás', 'Zeynep', 'Ben', 'Amina', 'Erik'];
   // Language: ?lang=de|tr|en, otherwise the browser language
   var Q = new URLSearchParams(location.search);
   var LANG = (Q.get('lang') || (navigator.language || 'en')).slice(0, 2).toLowerCase();
   if (['en', 'de', 'tr'].indexOf(LANG) < 0) LANG = 'en';
-  var POOL = {
-    en: { words: ['inspiring', 'short', 'funny', 'honest', 'clear', 'personal', 'bold', 'interactive', 'stories', 'surprising', 'warm', 'useful', 'energy', 'short', 'stories', 'honest', 'funny'],
-      questions: ['Can I use this for a school class?', 'How do I put my own slides in?', 'Does it work without internet in the room?', 'Can I change the colours to match our brand?', 'What happens if 1,000 people join?'] },
-    de: { words: ['inspirierend', 'kurz', 'lustig', 'ehrlich', 'klar', 'persönlich', 'mutig', 'interaktiv', 'Geschichten', 'überraschend', 'herzlich', 'nützlich', 'Energie', 'kurz', 'Geschichten', 'ehrlich', 'lustig'],
-      questions: ['Kann ich das in der Schule nutzen?', 'Wie bekomme ich meine eigenen Folien rein?', 'Funktioniert das ohne Internet im Saal?', 'Kann ich die Farben an unsere Marke anpassen?', 'Was passiert, wenn 1.000 Leute mitmachen?'] },
-    tr: { words: ['ilham verici', 'kısa', 'eğlenceli', 'samimi', 'net', 'kişisel', 'cesur', 'etkileşimli', 'hikâyeler', 'şaşırtıcı', 'sıcak', 'faydalı', 'enerji', 'kısa', 'hikâyeler', 'samimi', 'eğlenceli'],
-      questions: ['Bunu okulda kullanabilir miyim?', 'Kendi slaytlarımı nasıl eklerim?', 'Salonda internet yoksa da çalışır mı?', 'Renkleri markamıza göre değiştirebilir miyim?', '1.000 kişi katılırsa ne olur?'] }
-  };
-  var WORDS = POOL[LANG].words, QUESTIONS = POOL[LANG].questions;
   var UI = {
     en: { tag: 'Live demo', about: 'About', you: 'This is you', next: 'Next', back: 'Back', auto: '▶ Autoplay', pause: '❚❚ Pause', on: '♪ On', off: '♪ Off', people: 'people', code: 'Get the code', world: 'World',
-      kind: { title: 'Start', text: 'Slides', poll: 'Poll', quiz: 'Quiz', scale: 'Scale', applause: 'Applause meter', tug: 'Tug of war', words: 'Word cloud', qa: 'Questions', timer: 'Timer', leaderboard: 'Leaderboard', end: 'Done', image: 'Image' },
+      kind: { title: 'Start', text: 'Slides', chapter: 'Chapter', poll: 'Poll', quiz: 'Quiz', scale: 'Scale', estimate: 'Estimate', reflect: 'Reflection', applause: 'Applause meter', tug: 'Tug of war', words: 'Word cloud', qa: 'Questions', timer: 'Timer', leaderboard: 'Leaderboard', end: 'Done', image: 'Image' },
+      chapter: 'A new chapter is a new level on the map. Tap Wave on the phone and your character waves.', estimate: 'Type a number on the phone. The reveal lines everyone up along their guesses.', reflect: 'A private question. What you write stays on your phone, the stage only counts who is done.',
       first: 'First pick a name and build your character on the phone. It walks onto the stage.', spot: 'The spotlight draws one person from the room. Maybe you.',
       revQuiz: 'Right answers cheer. Press Next.', rev: 'The results are in. Press Next.', result: 'That was the room. Press Next.',
       title: 'There you are, with a "You" above your head. Press Next to start the tour.', text: 'A normal slide. Each Next reveals one point.',
@@ -31,7 +19,8 @@
       qa: 'Ask the speaker something or vote a question up.', timerRun: 'The clock runs on the big screen. Press Next when you are done.', timer: 'A countdown for group work. Next starts it.',
       leaderboard: 'The quiz winners. Your place is on the phone.', end: 'That was the tour. Like it? It is free and open source.', press: 'Press Next.' },
     de: { tag: 'Live-Demo', about: 'Über das Projekt', you: 'Das bist du', next: 'Weiter', back: 'Zurück', auto: '▶ Automatisch', pause: '❚❚ Pause', on: '♪ An', off: '♪ Aus', people: 'Leute', code: 'Zum Code', world: 'Welt',
-      kind: { title: 'Start', text: 'Folie', poll: 'Umfrage', quiz: 'Quiz', scale: 'Skala', applause: 'Applaus-Meter', tug: 'Tauziehen', words: 'Wortwolke', qa: 'Fragen', timer: 'Timer', leaderboard: 'Bestenliste', end: 'Fertig', image: 'Bild' },
+      kind: { title: 'Start', text: 'Folie', chapter: 'Kapitel', poll: 'Umfrage', quiz: 'Quiz', scale: 'Skala', estimate: 'Schätzfrage', reflect: 'Reflexion', applause: 'Applaus-Meter', tug: 'Tauziehen', words: 'Wortwolke', qa: 'Fragen', timer: 'Timer', leaderboard: 'Bestenliste', end: 'Fertig', image: 'Bild' },
+      chapter: 'Ein neues Kapitel ist ein neues Level auf der Karte. Tippe auf dem Handy auf Winken, dann winkt deine Figur.', estimate: 'Tippe auf dem Handy eine Zahl ein. Die Auflösung stellt alle entlang ihrer Schätzung auf.', reflect: 'Eine private Frage. Was du schreibst, bleibt auf deinem Handy. Die Bühne zählt nur, wer fertig ist.',
       first: 'Gib zuerst auf dem Handy deinen Namen ein und bau deine Figur. Sie läuft dann auf die Bühne.', spot: 'Das Spotlight lost eine Person aus dem Saal aus. Vielleicht dich.',
       revQuiz: 'Wer richtig lag, jubelt. Weiter mit „Weiter“.', rev: 'Das Ergebnis steht. Weiter mit „Weiter“.', result: 'So laut war der Saal. Weiter mit „Weiter“.',
       title: 'Da bist du, mit einem „Du“ über dem Kopf. Mit „Weiter“ startet die Tour.', text: 'Eine normale Folie. Jedes „Weiter“ zeigt einen Punkt mehr.',
@@ -41,7 +30,8 @@
       qa: 'Stell dem Speaker eine Frage oder stimme eine Frage hoch.', timerRun: 'Die Uhr läuft auf der Leinwand. Wenn ihr fertig seid, „Weiter“.', timer: 'Ein Countdown für Gruppenarbeit. „Weiter“ startet ihn.',
       leaderboard: 'Die Quiz-Sieger. Deinen Platz siehst du auf dem Handy.', end: 'Das war die Tour. Gefällt es dir? Es ist kostenlos und Open Source.', press: 'Weiter mit „Weiter“.' },
     tr: { tag: 'Canlı demo', about: 'Proje hakkında', you: 'Bu sensin', next: 'İleri', back: 'Geri', auto: '▶ Otomatik', pause: '❚❚ Durdur', on: '♪ Açık', off: '♪ Kapalı', people: 'kişi', code: 'Koda git', world: 'Dünya',
-      kind: { title: 'Başlangıç', text: 'Slayt', poll: 'Anket', quiz: 'Bilgi yarışması', scale: 'Ölçek', applause: 'Alkışmetre', tug: 'Halat çekme', words: 'Kelime bulutu', qa: 'Sorular', timer: 'Zamanlayıcı', leaderboard: 'Liderlik tablosu', end: 'Bitti', image: 'Görsel' },
+      kind: { title: 'Başlangıç', text: 'Slayt', chapter: 'Bölüm', poll: 'Anket', quiz: 'Bilgi yarışması', scale: 'Ölçek', estimate: 'Tahmin', reflect: 'Tefekkür', applause: 'Alkışmetre', tug: 'Halat çekme', words: 'Kelime bulutu', qa: 'Sorular', timer: 'Zamanlayıcı', leaderboard: 'Liderlik tablosu', end: 'Bitti', image: 'Görsel' },
+      chapter: 'Yeni bir bölüm haritada yeni bir seviyedir. Telefonda El salla’ya bas, karakterin el sallar.', estimate: 'Telefona bir sayı yaz. Sonuçta herkes tahminine göre sıralanır.', reflect: 'Özel bir soru. Yazdıkların telefonunda kalır, sahne sadece kimin bitirdiğini sayar.',
       first: 'Önce telefonda adını yaz ve karakterini oluştur. Karakterin sahneye yürüyecek.', spot: 'Spot ışığı salondan bir kişiyi seçiyor. Belki de seni.',
       revQuiz: 'Doğru bilenler seviniyor. “İleri”ye bas.', rev: 'Sonuçlar belli oldu. “İleri”ye bas.', result: 'Salon böyleydi. “İleri”ye bas.',
       title: 'İşte buradasın, başının üstünde “Sen” yazıyor. Tura başlamak için “İleri”ye bas.', text: 'Normal bir slayt. Her “İleri” bir maddeyi daha gösterir.',
@@ -51,64 +41,22 @@
       qa: 'Konuşmacıya bir soru sor ya da bir soruya oy ver.', timerRun: 'Süre büyük ekranda işliyor. Bitince “İleri”ye bas.', timer: 'Grup çalışması için geri sayım. “İleri” başlatır.',
       leaderboard: 'Yarışmanın kazananları. Sıralamanı telefonda görebilirsin.', end: 'Tur bu kadar. Beğendin mi? Ücretsiz ve açık kaynak.', press: '“İleri”ye bas.' }
   }[LANG];
-  var room, talk, pending = [], bots = [], target = 28, sizes = [28, 80, 8], auto = null;
+  var room, talk, crowd, pending = [], target = 28, sizes = [28, 80, 8], auto = null;
 
   function rnd(n) { return Math.floor(Math.random() * n); }
-  function addBot(i) {
-    var id = 'bot' + String(i).padStart(3, '0') + Math.random().toString(36).slice(2, 8);
-    var b = { id: id, name: NAMES[i % NAMES.length] + (i >= NAMES.length ? ' ' + String.fromCharCode(65 + Math.floor(i / NAMES.length) - 1) + '.' : ''), look: Figur.random(), zeal: 0.4 + Math.random() * 0.6, bias: Math.random() };
-    if (room.join(b.id, b.name, b.look).ok) { room.setOnline(b.id, true); bots.push(b); }
-  }
   function resize() {
-    while (bots.length > target) { var b = bots.pop(); room.cmd('kick', b.id); }
-    var need = target - bots.length, k = 0, start = bots.length;
-    (function step() { if (k >= need || bots.length >= target) return; addBot(start + k); k++; setTimeout(step, 120 + rnd(260)); })();
+    if (crowd.size > target) crowd.remove(crowd.size - target);
+    (function step() { if (crowd.size >= target) return; crowd.add(); setTimeout(step, 120 + rnd(260)); })();
     $('crowdb').textContent = target + ' ' + UI.people;
   }
-
-  // Each bot takes part at its own pace
-  var asked = {};
-  function tick() {
-    var st = room.steps[room.R.cur], s = talk.slides[st.si], si = st.si, ph = st.phase, d = room.R.data[si] || {};
-    bots.forEach(function (b) {
-      var p = room.person(b.id); if (!p) return;
-      var go = Math.random() < 0.12 * b.zeal;
-      if (ph === 'open' && p.answers[si] == null && go) {
-        if (s.type === 'poll') {
-          var w = s.options.map(function (o, k) { return 1 + ((si * 7 + k * 13) % 5); }), tot = w.reduce(function (a, c) { return a + c; }, 0), r = Math.random() * tot, k = 0;
-          while (r > w[k]) { r -= w[k]; k++; } room.answer(b.id, si, k);
-        } else if (s.type === 'quiz') room.answer(b.id, si, Math.random() < 0.62 ? s.correct : rnd(s.options.length));
-        else if (s.type === 'scale') {
-          var min = s.min == null ? 0 : s.min, max = s.max == null ? 10 : s.max, g = (Math.random() + Math.random() + Math.random()) / 3;
-          room.answer(b.id, si, Math.max(min, Math.min(max, Math.round(min + (max - min) * (0.25 + g * 0.65)))));
-        }
-      }
-      if (s.type === 'tug' && ph === 'teams' && (d.team || {})[b.id] == null && go) room.pickTeam(b.id, si, b.bias < 0.46 ? 0 : 1);
-      if (ph === 'go' && (s.type === 'applause' || s.type === 'tug')) {
-        // a crescendo: slow start, loud middle, tired end
-        var left = ((d.endsAt || 0) - Date.now()) / ((s.seconds || 10) * 1000), wave = Math.max(0.15, Math.sin(Math.PI * Math.min(1, Math.max(0, 1 - left))));
-        if (Math.random() < 0.55 * b.zeal * wave) room.tap(b.id, si, 1 + rnd(2));
-      }
-      if (s.type === 'words' && !(d.by || {})[b.id] && Math.random() < 0.05 * b.zeal) {
-        var n = 1 + rnd(3), list = []; for (var i = 0; i < n; i++) list.push(WORDS[rnd(WORDS.length)]); room.words(b.id, si, list);
-      }
-      if (s.type === 'qa') {
-        var items = d.items || [];
-        if (Math.random() < 0.006 && Object.keys(asked).length < QUESTIONS.length) {
-          var q = QUESTIONS.filter(function (x) { return !asked[x]; })[0]; if (q) { asked[q] = 1; room.ask(b.id, si, q); }
-        } else if (items.length && Math.random() < 0.025) {
-          var it = items[Math.min(items.length - 1, Math.floor(Math.pow(Math.random(), 1.6) * items.length))];
-          if (!it.votes[b.id]) room.upvote(b.id, si, it.id);
-        }
-      }
-    });
-  }
+  function tick() { crowd.tick(); }
+  var bots = { forEach: function (fn) { crowd.bots().forEach(fn); } };
 
   // Autoplay: how long each step stays on screen
   function dwell() {
     var st = room.steps[room.R.cur], s = talk.slides[st.si], ph = st.phase;
     if (s.type === 'text') return st.frag === 0 ? 3500 : 2600;
-    if (ph === 'open') return s.type === 'qa' ? 14000 : s.type === 'words' ? 11000 : 7500;
+    if (ph === 'open') return s.type === 'qa' ? 14000 : s.type === 'words' || s.type === 'reflect' ? 11000 : 7500;
     if (ph === 'reveal') return 4500;
     if (ph === 'spotlight') return 5500;
     if (ph === 'go') return (s.seconds || 10) * 1000 + 1500;
@@ -122,12 +70,12 @@
   function clearSlide(si) {
     room.R.people.forEach(function (p) { delete p.answers[si]; delete p.at[si]; });
     delete room.R.data[si]; delete room.R.openedAt[si];
-    if (talk.slides[si].type === 'qa') asked = {};
+    if (talk.slides[si].type === 'qa') crowd.forget();
   }
   function quickAnswers(si) {
     var s = talk.slides[si];
     bots.forEach(function (b, i) {
-      var v = s.type === 'quiz' ? (Math.random() < 0.62 ? s.correct : rnd(s.options.length)) : s.type === 'scale' ? 3 + rnd(6) : rnd(s.options.length);
+      var v = s.type === 'quiz' ? (Math.random() < 0.62 ? s.correct : rnd(s.options.length)) : s.type === 'scale' ? 3 + rnd(6) : s.type === 'estimate' ? Math.round((Number(s.answer) || 100) * (0.5 + Math.random())) : rnd(s.options.length);
       room.answer(b.id, si, v); var p = room.person(b.id); if (p) p.at[si] = 800 + Math.random() * 9000;
     });
   }
@@ -159,7 +107,7 @@
       auto = setTimeout(function () {
         if (room.R.cur >= room.steps.length - 1) {
           if (!document.body.classList.contains('embed')) { autoplay(false); return; }
-          room.cmd('reset'); bots = []; resize(); asked = {};
+          room.cmd('reset'); crowd.sync(); crowd.forget(); resize();
         }
         if (!paused) room.cmd('next'); next();
       }, dwell());
@@ -211,7 +159,8 @@
     }
     if (q.get('theme')) t.theme = q.get('theme');
     room = MeydanCore.createRoom(t, { filter: MeydanFilter });
-    window.MeydanLocal = { room: room, assets: 'demo/assets/', onMe: function () { ui(); } };
+    crowd = MeydanCrowd.Crowd(room, Figur.random, { lang: LANG });
+    window.MeydanLocal = { room: room, crowd: crowd, Core: MeydanCore, assets: 'demo/assets/', onMe: function () { ui(); } };
     room.onChange(ui); ui();
     setTimeout(function () { pending.forEach(handle); pending = []; }, 1300);
     document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
